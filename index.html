@@ -92,6 +92,32 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid 
 #info{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(560px,94vw);max-height:80vh;overflow:auto;background:#fff;border-radius:12px;z-index:30;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35);display:none}
 #info.show{display:block;transform:translate(-50%,-50%)}#infoX{position:sticky;top:0;float:right;border:0;background:var(--navy);color:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--navy);z-index:50;font-size:16px;text-align:center;padding:20px}
+.fxs{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;font-size:13px;margin-bottom:6px}
+.fxb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.fxbtn{background:#fff7ed;border:1px solid #fdba74;box-shadow:none}
+.alm{border:1px solid #fecaca;border-left:6px solid var(--r);background:#fef2f2;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12.5px;line-height:1.4}
+.alm b{color:#991b1b}.alm .btn{margin-top:6px}
+.selx{display:flex;margin:6px 0}.selx button{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:bold;padding:8px;cursor:pointer}
+.selx button:first-child{border-radius:8px 0 0 8px}.selx button:last-child{border-radius:0 8px 8px 0}.selx button.act{background:var(--navy);color:#fff}
+.mrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;margin-bottom:6px}
+.mrow .mn{flex:1;font-size:12.5px}.mrow small{display:block;color:#64748b;font-size:11px}.mrow .why{color:#334155}
+.mrow .btn[disabled]{opacity:.35;cursor:not-allowed}
+.lamp{width:16px;height:16px;border-radius:50%;background:#cbd5e1;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}.lamp.on{background:#16a34a;box-shadow:0 0 8px #16a34a}.lamp.bad{background:#dc2626;box-shadow:0 0 8px #dc2626}
+#mdsvg text{font-family:Arial,sans-serif}
+.mdk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#fmenu{display:none;position:fixed;z-index:60;background:#fff;border:2px solid #facc15;border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);width:190px;font-size:12px}
+#fmenu b{display:block;color:#0c2f5c;word-break:break-all}#fmenu small{display:block;color:#64748b;margin-bottom:6px}#fmenu .btn{display:block;width:100%;margin-top:4px}
+.ftb{background:#fefce8;border:1px solid #facc15;border-left:6px solid #eab308;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:12px}.ftb>div{margin:3px 0}.ftb .btn{margin-left:4px}
+#rbar{display:none;position:fixed;left:10px;top:280px;z-index:40;width:210px;max-height:calc(100vh - 460px);overflow:auto}
+#rbar .rbt{background:#991b1b;color:#fff;font-weight:bold;font-size:12px;padding:5px 8px;border-radius:8px 8px 0 0}
+#rbar .rbb{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-left:6px solid #dc2626;background:#fff;padding:7px 8px;margin-top:3px;border-radius:6px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);animation:rbp 1.2s infinite}
+#rbar .rbb:hover{background:#fef2f2}#rbar .rbb i{font-style:normal;font-size:18px}#rbar .rbb b{display:block;font-size:12px;color:#991b1b}#rbar .rbb small{display:block;font-size:11px;color:#334155}
+@keyframes rbp{50%{border-left-color:#fca5a5}}
+#alarmPill{cursor:pointer}
+#fxcard{display:none;position:fixed;left:12px;top:66px;width:340px;z-index:16;background:#fff;border:2px solid var(--r);border-radius:12px;padding:10px 12px;box-shadow:0 8px 26px rgba(0,0,0,.3);font-size:13px;line-height:1.45}
+#fxcard .ft{display:block;color:#fff;background:var(--r);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:14px;animation:bl 1s infinite}
+#fxcard .ok{display:block;color:#fff;background:var(--g);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:14px}
+#fxcard .fxb{margin-top:8px}
+body.fxc #toasts{top:auto;bottom:120px}#manPill{cursor:pointer;background:#f59e0b;color:#3b2500}
 @media (max-width:820px){
   #panel{top:auto;right:0;left:0;width:auto;height:58vh;border-left:0;border-top:3px solid var(--teal);box-shadow:0 -6px 24px rgba(12,47,92,.3)}
   #rail{top:62px;right:6px;width:48px;gap:5px}
@@ -118,6 +144,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid 
   <div class="sp"></div>
   <button id="bEnergy">⚡ Energizar planta ▾</button>
   <span id="clock">LOCAL.HOUR 11:00</span>
+  <span id="manPill" class="pill" style="display:none"></span><span id="alarmPill" class="pill em" style="display:none"></span><span id="forcePill" class="pill" style="display:none;background:#facc15;color:#713f12;cursor:pointer"></span>
   <span id="status" class="pill stop">PLANTA DETENIDA</span>
 </header>
 <div id="scene"></div>
@@ -135,8 +162,8 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid 
     <span id="more">
     <button class="btn em" id="bEm">Parada de emergencia</button>
     <button class="btn sm tg" data-sp="1">x1</button><button class="btn sm tg act" data-sp="2">x2</button><button class="btn sm tg" data-sp="4">x4</button>
-    <button class="btn sm tg act" id="bFollow">Seguir acciones</button>
-    <button class="btn sm tg act" id="bLbl">Etiquetas</button>
+    <button class="btn sm tg" id="bFollow">Seguir acciones</button>
+    <button class="btn sm tg" id="bLbl">Todas las etiquetas</button>
     </span>
   </div>
 </div>
@@ -146,7 +173,9 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid 
   <button class="tab" data-t="log"><i>⚑</i>Acciones</button>
   <button class="tab" data-t="energy"><i>⚡</i>Energía</button>
   <button class="tab" data-t="vars"><i>≡</i>Variables</button>
-  <button class="tab" data-t="maint"><i>🔧</i>Mantenc.</button>
+  <button class="tab" data-t="faults"><i>⚠</i>Fallas</button>
+  <button class="tab" data-t="manual"><i>✋</i>Manual</button>
+  <button class="tab" data-t="mando"><i>⎓</i>Mando</button>
 </div>
 <div id="panel">
   <div id="ph"><button id="bClose">✕ Cerrar <span id="phT">Ladder</span></button></div>
@@ -157,14 +186,17 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid 
     </div>
     <div id="rxsel" class="fbbar" style="display:none">Reactor: <button data-rx="1">1</button><button data-rx="2">2</button><button data-rx="3">3</button><button data-rx="4">4</button><button data-rx="5">5</button></div>
     <div id="fbname"></div>
-    <div class="legend"><i></i>con energía (1) <i class="b"></i>sin energía (0) · toca un contacto o bobina para verlo en la maqueta</div>
+    <div class="legend"><i></i>con energía (1) <i class="b"></i>sin energía (0) · toca un contacto o bobina para forzarlo o verlo en la maqueta</div>
+    <div id="ftab"></div>
     <div id="ladder"></div>
   </div>
   <div class="pane" id="p-levels" style="display:none"><div id="levels"></div></div>
   <div class="pane" id="p-log" style="display:none"><div id="log"></div></div>
   <div class="pane" id="p-energy" style="display:none"><div id="energy"></div></div>
   <div class="pane" id="p-vars" style="display:none"><div id="vars"></div></div>
-  <div class="pane" id="p-maint" style="display:none"><div id="maint"></div></div>
+  <div class="pane" id="p-faults" style="display:none"><div id="faults"></div></div>
+  <div class="pane" id="p-manual" style="display:none"><div id="manual"></div></div>
+  <div class="pane" id="p-mando" style="display:none"><div id="mando"></div></div>
 </div>
 <div id="encard">
   <h4>Energización de la planta</h4>
@@ -175,6 +207,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid 
   <div class="eb"><button id="bEnAll" style="background:#16a34a;color:#fff">⚡ Energizar todo</button><button id="bEnOff" style="background:#475569;color:#fff">Desenergizar</button></div>
 </div>
 <div id="info"><button id="infoX">Cerrar</button><div id="infoBody"></div></div>
+<div id="fxcard"></div>
 <div id="loading">Cargando maqueta 3D…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -320,7 +353,7 @@ function process(dt) {
   var pumpP = (T["BBA-Peas-01"] || T["BBA-Peas-02"]) && T["XV-PEAS-ECU-102"];
   T["Nivel-PEAS"] = clamp(T["Nivel-PEAS"] + ((T["XV-PEAS-101"] ? 3.0 : 0) - (pumpP ? 6.0 : 0)) * dt, 0, 100);
   T["FIC-PEAS"] = pumpP ? 42 + Math.sin(Date.now() / 700) * 1.5 : 0;
-  var ecuRun = T["Habilita-BBA-ECU"];
+  var ecuRun = ["03", "04", "05", "06", "07"].some(function (k) { return T["BBA-ECU-" + k]; });
   var nOpen = 0; for (var n = 1; n <= 5; n++) if (T["XV-REACTOR-30" + n] && ecuRun) nOpen++;
   T["Nivel-ECU"] = clamp(T["Nivel-ECU"] + ((pumpP ? 2.2 : 0) - nOpen * 0.55) * dt, 0, 100);
   T["Flujo-Ecu"] = ecuRun ? 85 + Math.sin(Date.now() / 900) * 3 : 0;
@@ -346,14 +379,14 @@ function process(dt) {
   if (T["XV-Cachimba"] && anyCen && T["Camion-Presente"]) T["Camion"] = Math.min(100, T["Camion"] + 3.5 * dt);
   T["Camion-Lleno"] = T["Camion-Presente"] && T["Camion"] >= 100;
   // energía y medidor (el equipo de medida está aguas abajo del automático general)
-  T["Tension-OK"] = T["Q-TPBT"] && T["Q-General-TG"];
+  T["Tension-OK"] = tensionOK();
   var P = 0;
   if (T["Tension-OK"]) {
     P = 1.2;
     if (T["BBA-Peas-01"] || T["BBA-Peas-02"]) P += 7.5;
     if (T["BBA-ECU-AIR-001"] || T["BBA-ECU-AIR-002"]) P += 15;
-    if (T["Habilita-BBA-ECU"]) P += 5 * 4.4;
-    for (var j = 1; j <= 5; j++) { if (T[rn(j, "BBA-REACTOR-AIR-01")] || T[rn(j, "BBA-REACTOR-AIR-02")]) P += 11; if (T["Dosifica-R" + j]) P += 0.4; }
+    ["03", "04", "05", "06", "07"].forEach(function (k) { if (T["BBA-ECU-" + k]) P += 4.4; });
+    for (var j = 1; j <= 5; j++) { if (T[rn(j, "BBA-REACTOR-AIR-01")] || T[rn(j, "BBA-REACTOR-AIR-02")]) P += 11; if (T[rn(j, "BBA-Cloro-1")] || T[rn(j, "BBA-Cloro-2")]) P += 0.4; }
     if (anyCen) P += 11;
   }
   T["V-TG"] = T["Tension-OK"] ? 400 + Math.sin(Date.now() / 1300) * 1.5 : 0;
@@ -368,11 +401,113 @@ function step(realDt) {
     _pulses[i].left -= realDt;
     if (_pulses[i].left <= 0) { _pulses[i].tags.forEach(function (t) { T[t] = false; }); _pulses.splice(i, 1); }
   }
-  process(dt); scan();
+  process(dt); applyForce(); scan(); applyForce(); hardwire();
 }
 var STARTS = ["START-PEAS", "START-Ecualizador", "Start-Reactor-1", "Start-Reactor-2", "Start-Reactor-3", "Start-Reactor-4", "Start-Reactor-5", "Start-Aguatratada"];
 var STOPS = ["STOP-PEAS", "STOP-Ecualizador", "STOP-Reactor-1", "STOP-Reactor-2", "STOP-Reactor-3", "STOP-Reactor-4", "STOP-Reactor-5", "Stop-Aguatratada"];
 var EMERG = ["P-Emergencia-PEAS", "P-Emergencia-ECU", "P-Emergencia-Rec-1", "P-Emergencia-Rec-2", "P-Emergencia-Rec-3", "P-Emergencia-Rec-4", "P-Emergencia-Rec-5", "P-Emergencia-AguaTratada"];
+// ===================== FALLAS FORZADAS Y MODO MANUAL =====================
+// Capa "cableada": actúa sobre los contactores después del scan del PLC, como en el tablero real.
+var AREAS = [
+  { id: "peas", name: "T.D.F.yC PEAS", et: "ET 200SP N°1", fbs: ["FB1"], em: ["P-Emergencia-PEAS"] },
+  { id: "ecu", name: "T.D.F.yC Ecualización", et: "ET 200SP N°2", fbs: ["FB2"], em: ["P-Emergencia-ECU"] }
+];
+for (var n = 1; n <= 5; n++) AREAS.push({ id: "r" + n, name: "T.D.F.yC Reactor " + n, et: "ET 200SP N°3", fbs: ["FB-R" + n, "FB-C" + n], em: ["P-Emergencia-Rec-" + n] });
+AREAS.push({ id: "at", name: "T.D.F.yC Agua Tratada", et: "ET 200SP N°4", fbs: ["FB13"], em: ["P-Emergencia-AguaTratada"] });
+var ETS = [["ET 200SP N°1", "PEAS"], ["ET 200SP N°2", "Ecualización"], ["ET 200SP N°3", "Reactores 1 a 5"], ["ET 200SP N°4", "Agua tratada"], ["ALL", "Switch / cable de la CPU (todas las estaciones)"]];
+AREAS.forEach(function (a) {
+  a.outs = [];
+  FBS.forEach(function (fb) { if (a.fbs.indexOf(fb.id) >= 0) fb.rungs.forEach(function (r) { r.coil.forEach(function (c) { if (/^(BBA|XV|AGUA)/.test(c) && a.outs.indexOf(c) < 0) a.outs.push(c); }); }); });
+});
+var AREAMAP = {}; AREAS.forEach(function (a) { AREAMAP[a.id] = a; });
+function isMotor(o) { return /^(BBA|AGUA)/.test(o); }
+var THERM = { "BBA-Peas-01": "RELE-Termico-BB1-Peas", "BBA-Peas-02": "RELE-Termico-BB2-Peas", "BBA-ECU-AIR-001": "RELE-Termico-BB1-AIR-Ecu", "BBA-ECU-AIR-002": "RELE-Termico-BB2-AIR-Ecu",
+  "AGUA-TRATADA-CENTRIFUGA-1": "RELE-Termico-BB1-Centrifuga", "AGUA-TRATADA-CENTRIFUGA-2": "RELE-Termico-BB2-Centrifuga" };
+for (var n2 = 1; n2 <= 5; n2++) { THERM[rn(n2, "BBA-REACTOR-AIR-01")] = "RELE-Termico-BB1-AIR-Reactor" + n2; THERM[rn(n2, "BBA-REACTOR-AIR-02")] = "RELE-Termico-BB2-AIR-Reactor" + n2; }
+// protección por nivel bajo cableada (evita la marcha en seco)
+function lslOf(o) { return /^BBA-Peas/.test(o) ? "LSL-PEAS" : /^BBA-ECU-0/.test(o) ? "LSL-ECU" : /^AGUA-TRATADA-CENTRIFUGA/.test(o) ? "LSL-ACUMULADOR-1" : null; }
+function friendly(o) {
+  var m, s = String(o);
+  if (s === "BBA-Peas-01" || s === "BBA-Peas-02") return "Bomba PEAS " + s.slice(-2);
+  if (s === "XV-PEAS-101") return "Válvula de entrada a la PEAS";
+  if (s === "XV-PEAS-ECU-102") return "Válvula PEAS → ecualizador";
+  if ((m = s.match(/^BBA-ECU-AIR-00(\d)$/))) return "Soplador del ecualizador " + m[1];
+  if (s === "XV-ECU-AIR-202") return "Válvula de aire del ecualizador";
+  if ((m = s.match(/^BBA-ECU-0(\d)$/))) return "Bomba sumergible ECU 0" + m[1];
+  if ((m = s.match(/^XV-REACTOR-30(\d)$/))) return "Válvula de entrada al reactor " + m[1];
+  if ((m = s.match(/^BBA-REACTOR-AIR-0(\d)(?:-R(\d))?$/))) return "Soplador " + m[1] + " del reactor " + (m[2] || 1);
+  if ((m = s.match(/^BBA-Cloro-(\d)(?:-R(\d))?$/))) return "Dosificadora de cloro " + m[1] + " · reactor " + (m[2] || 1);
+  if ((m = s.match(/^XV-TK-ACU-40(\d)$/))) return "Válvula al TK " + m[1];
+  if ((m = s.match(/^AGUA-TRATADA-CENTRIFUGA-(\d)$/))) return "Bomba centrífuga CEN 0" + m[1];
+  if (s === "XV-Cachimba") return "Válvula a la cachimba";
+  return s;
+}
+function areaOfTag(o) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i].outs.indexOf(o) >= 0) return AREAS[i]; return null; }
+var FX = { m: {}, a: {}, comm: {}, red: false, ccTG: false, mtFuse: false, ccFeeder: false, cpu: false };
+var MAN = { areas: {}, cmd: {} }, PLCOUT = {}, FORCE = {};
+function applyForce() { for (var k in FORCE) T[k] = FORCE[k]; }
+function mf(o) { return FX.m[o] || (FX.m[o] = { term: false, dif: false, cc: false }); }
+function af(id) { return FX.a[id] || (FX.a[id] = { asim: "", cc: false, f24: false }); }
+function commLost(a) { return !!(FX.cpu || FX.comm[a.et] || FX.comm.ALL); }
+// motivo por el que un equipo no puede estar en marcha (vacío = libre)
+function blockReason(o) {
+  var a = areaOfTag(o); if (!a) return "";
+  if (FX.mtFuse) return "Fusible MT fundido: la planta quedó sin tensión";
+  if (FX.ccFeeder) return "Cortocircuito en el alimentador: TP-BT disparado";
+  if (FX.ccTG) return "Cortocircuito en barras del TG";
+  if (!T["Tension-OK"]) return "Sin tensión en el TG";
+  if (af(a.id).cc) return "Salida del TG disparada (cortocircuito)";
+  if (af(a.id).f24) return "Sin 24 VCC de control en el tablero";
+  for (var i = 0; i < a.em.length; i++) if (T[a.em[i]]) return "Parada de emergencia";
+  if (isMotor(o)) {
+    if (FX.red) return "Relé de asimetría: falta de fase en la red";
+    if (af(a.id).asim) return "Relé de asimetría: " + af(a.id).asim;
+    var f = mf(o);
+    if (f.cc) return "Disyuntor disparado (cortocircuito)";
+    if (f.dif) return "Diferencial 30 mA disparado (falla a tierra)";
+    if (f.term || (THERM[o] && T[THERM[o]])) return "Relé térmico disparado (sobretemperatura)";
+    var l = lslOf(o); if (l && T[l]) return "Nivel bajo " + l + " (protección de marcha en seco)";
+  }
+  return "";
+}
+function tensionOK() {
+  if (FX.ccTG) T["Q-General-TG"] = false;
+  if (FX.ccFeeder) T["Q-TPBT"] = false;
+  return !!(T["Q-TPBT"] && T["Q-General-TG"] && !FX.mtFuse);
+}
+// piloto del tablero: con energía si llega tensión del TG y su salida no está disparada
+function boardEnergized(p) {
+  if (!T["Tension-OK"]) return false;
+  var map = { "POWER-ON": "peas", "Power-Ecu": "ecu", "Power-AT": "at" };
+  if (p.length === 1) { var id = map[p[0]] || (/^Power-R\d$/.test(p[0]) ? "r" + p[0].slice(-1) : null); if (id) return !af(id).cc; }
+  return true;
+}
+// respaldo automático: si falla el equipo líder, parte el de respaldo (operación / stand by)
+var PAIRS = [["BBA-Peas-01", "BBA-Peas-02"], ["BBA-ECU-AIR-001", "BBA-ECU-AIR-002"], ["AGUA-TRATADA-CENTRIFUGA-1", "AGUA-TRATADA-CENTRIFUGA-2"]];
+for (var n3 = 1; n3 <= 5; n3++) { PAIRS.push([rn(n3, "BBA-REACTOR-AIR-01"), rn(n3, "BBA-REACTOR-AIR-02")]); PAIRS.push([rn(n3, "BBA-Cloro-1"), rn(n3, "BBA-Cloro-2")]); }
+var PARTNER = {}; PAIRS.forEach(function (p) { PARTNER[p[0]] = p[1]; PARTNER[p[1]] = p[0]; });
+AREAS.forEach(function (a) { a.outs.filter(isMotor).forEach(function (o) { T["FALLA-" + o] = false; ADDR["FALLA-" + o] = "señal de falla (contacto auxiliar)"; }); });
+FBS.forEach(function (fb) { fb.rungs.forEach(function (r) {
+  var c = r.coil[0], other = PARTNER[c]; if (!other) return;
+  r.els = r.els.map(function (e) { return (e.t === "CMP" && e.tag === "LOCAL.HOUR") ? OR([e], [NO("FALLA-" + other)]) : (e.t === "NC" && /^RELE-Termico/.test(e.tag)) ? NC("FALLA-" + c) : e; });
+  if (!r.els.some(function (e) { return e.t === "NC" && e.tag === "FALLA-" + c; })) r.els.push(NC("FALLA-" + c));
+  r.title += " · parte de respaldo si falla " + other;
+}); });
+function motorFault(o) { var f = FX.m[o]; return !!((f && (f.term || f.dif || f.cc)) || (THERM[o] && T[THERM[o]])); }
+function hardwire() {
+  AREAS.forEach(function (a) { a.outs.filter(isMotor).forEach(function (o) { T["FALLA-" + o] = motorFault(o); }); });
+  T["Tension-OK"] = tensionOK();
+  AREAS.forEach(function (a) {
+    var lost = commLost(a), man = !!MAN.areas[a.id];
+    a.outs.forEach(function (o) {
+      var v = !!T[o]; PLCOUT[o] = lost ? false : v;
+      if (lost) v = false;                       // salidas al valor sustitutivo 0 (OB86)
+      if (man) v = !!MAN.cmd[o];                 // manual local desde la botonera del tablero
+      if (blockReason(o)) { v = false; if (man) MAN.cmd[o] = false; }   // el contactor cae y hay que volver a dar marcha
+      T[o] = v;
+    });
+  });
+}
 if (typeof module !== "undefined") module.exports = { T: T, step: step, pulse: pulse, STARTS: STARTS, STOPS: STOPS, FBS: FBS, setSpeed: function (s) { SPEED = s; } };
 // Plan de mantenimiento preventivo (propuesto) por tablero y accesorio
 var MAINT = {
@@ -390,7 +525,7 @@ var MAINT = {
     { id: "plc", name: "Tablero de control PLC-1", contiene: "CPU 1214C DC/DC/DC, fuente 24 VCC, red PROFINET" },
     { id: "tdg", name: "T.D.G. (HMI-1 TP1200)", contiene: "HMI principal TP1200 Comfort, protecciones generales" },
     { id: "tg", name: "TG-PTAS (Tablero General)", contiene: "Interruptor general 4x400 A Ir 340 A 25 kA con bobina de disparo, equipo de medida, parada de emergencia, barra tetrapolar 400 A y 8 salidas a los T.D.F.yC" },
-    { id: "tpbt", name: "Subestación aérea 300 kVA y TP-BT", contiene: "Transformador 300 kVA 23/0,4 kV Dyn11 en biposte, cut-out 27 kV con fusible K 12 A, pararrayos, TP-BT 800x600x300 IP65 con interruptor 4x400 A, malla de tierra 10x10 m" }
+    { id: "tpbt", name: "Subestación aérea 300 kVA y TP-BT", contiene: "Transformador 300 kVA 23/0,4 kV Dyn11 en biposte, desconectador fusible 27 kV con fusible K 12 A, TP-BT 800x600x300 IP65 con interruptor 4x400 A, malla de tierra 10x10 m" }
   ],
   boardCommon: [
     ["Envolvente", "Limpieza interior y exterior; revisar sellos, burletes, bisagras y cierre de puertas", "Mensual"],
@@ -429,7 +564,7 @@ var MAINT = {
     tpbt: [["Transformador", "Inspección visual: fugas de aceite, nivel, bornes y corrosión (desde nivel de suelo)", "Mensual"],
            ["Transformador", "Termografía de bornes MT y BT con carga", "Semestral"],
            ["Transformador", "Análisis de aceite (rigidez dieléctrica y humedad)", "Anual"],
-           ["Cut-out y pararrayos", "Inspección de fusibles K 12 A, aisladores y pararrayos (con desenergización coordinada con la distribuidora)", "Anual"],
+           ["Desconectador fusible", "Inspección de fusibles K 12 A y aisladores (con desenergización coordinada con la distribuidora)", "Anual"],
            ["Estructura biposte", "Revisar postes, crucetas, ferretería y plataforma", "Anual"],
            ["TP-BT", "Reapriete, termografía y prueba del interruptor 4x400 A", "Semestral"],
            ["Malla de tierra", "Medir resistencia de puesta a tierra (≤ 5 Ω, RIC N°06) en la cámara de inspección", "Anual"],
@@ -468,8 +603,8 @@ if (typeof module !== "undefined") module.exports = MAINT;
 // ===================== INTERFAZ =====================
 var UI = (function () {
   var $ = function (s) { return document.querySelector(s); };
-  var state = { tab: "ladder", fb: "FB1", rx: 1, follow: true, tour: false, tourT: 0, emerg: false, labels: true, panel: false };
-  var TABN = { ladder: "Ladder en línea", levels: "Niveles y caudalímetros", log: "Acciones del ladder", energy: "Energía y medidor", vars: "Variables", maint: "Mantenimiento" };
+  var state = { tab: "ladder", fb: "FB1", rx: 1, follow: false, tour: false, tourT: 0, emerg: false, labels: false, panel: false };
+  var TABN = { ladder: "Ladder en línea", levels: "Niveles y caudalímetros", log: "Acciones del ladder", energy: "Energía y medidor", vars: "Variables", maint: "Mantenimiento", faults: "Fallas forzadas", manual: "Modo manual", mando: "Circuito de mando" };
   var FBMAP = {}; FBS.forEach(function (f) { FBMAP[f.id] = f; });
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function f1(v, d) { return (typeof v === "number" ? v.toFixed(d === undefined ? 1 : d) : (v ? "1" : "0")).replace(".", ","); }
@@ -514,10 +649,16 @@ var UI = (function () {
           txt(o, cx, y + 22, ADDR[e.tag] === "%M" ? "marca" : (ADDR[e.tag] || ""), 8.5, "#64748b");
         }
         var L = lines(e.tag); L.forEach(function (l, i) { txt(o, cx, y - 16 - (L.length - 1 - i) * 10, l, 9, "#0c2f5c"); });
+        fBadge(o, cx + 10, y + 5, e.tag);
         o.push("</g>");
       }
       x += s.w;
     });
+  }
+  function fBadge(o, x, y, tag) {
+    if (!FORCE.hasOwnProperty(tag)) return;
+    o.push('<rect x="' + x + '" y="' + (y - 9) + '" width="22" height="14" rx="3" fill="#facc15" stroke="#a16207"/>');
+    txt(o, x + 11, y + 2, "F=" + (FORCE[tag] ? 1 : 0), 9, "#713f12", "middle", true);
   }
   function drawFB(fb) {
     var out = [];
@@ -538,6 +679,7 @@ var UI = (function () {
       var ct = r.coil.length > 1 ? r.coil[0] + " … " + r.coil[r.coil.length - 1].split("-").pop() : r.coil[0];
       var L = lines(ct); L.forEach(function (l, j) { txt(o, xc, y - 16 - (L.length - 1 - j) * 10, l, 9, "#0c2f5c", "middle", true); });
       txt(o, xc, y + 22, ADDR[r.coil[0]] === "%M" ? "marca" : (ADDR[r.coil[0]] || ""), 8.5, "#64748b");
+      fBadge(o, xc + 16, y - 8, r.coil[0]);
       o.push("</g>");
       wire(o, xc + 13, y, W - 10, y, r._out);
       o.push('<line x1="' + (W - 8) + '" y1="6" x2="' + (W - 8) + '" y2="' + (H - 4) + '" stroke="#64748b" stroke-width="3"/>');
@@ -550,8 +692,38 @@ var UI = (function () {
   function renderLadder() {
     var fb = FBMAP[fbId()];
     $("#fbname").textContent = fb.name + "  ·  en línea";
+    $("#ftab").innerHTML = forceTable();
     $("#ladder").innerHTML = drawFB(fb);
   }
+  // ---------- forzado de variables (tabla de forzado, como en TIA Portal) ----------
+  function forceTable() {
+    var k = Object.keys(FORCE);
+    if (!k.length) return '<div class="muted" style="font-size:12px;margin:4px 0">Toca un contacto o una bobina para <b>forzarlo a 1 o a 0</b> (tabla de forzado).</div>';
+    return '<div class="ftb"><b>Tabla de forzado · FORCE activo (' + k.length + ')</b>' + k.map(function (t) {
+      return '<div>' + esc(t) + (ADDR[t] ? ' <small>' + esc(ADDR[t]) + '</small>' : "") + ' = <b>' + (FORCE[t] ? 1 : 0) + '</b>' + (!/^%I|^%M/.test(ADDR[t] || "") && FORCE[t] && !T[t] ? ' <small style="color:#b91c1c">(la seguridad cableada no deja energizar)</small>' : "") + ' <button class="btn sm" data-fz="' + esc(t) + '" data-v="x">Quitar</button></div>';
+    }).join("") + '<button class="btn sm" data-fz="*" data-v="x">Quitar todos los forzados</button></div>';
+  }
+  function forceMenu(tg, x, y) {
+    var m = $("#fmenu"), on = FORCE.hasOwnProperty(tg);
+    m.innerHTML = "<b>" + esc(tg) + "</b><small>" + esc(ADDR[tg] || "") + " · valor actual " + (T[tg] ? 1 : 0) + (on ? " · forzado" : "") + "</small>" +
+      '<button class="btn sm start" data-fz="' + esc(tg) + '" data-v="1">Forzar a 1</button><button class="btn sm stop" data-fz="' + esc(tg) + '" data-v="0">Forzar a 0</button>' +
+      (on ? '<button class="btn sm" data-fz="' + esc(tg) + '" data-v="x">Quitar forzado</button>' : "") +
+      '<button class="btn sm" data-fz="' + esc(tg) + '" data-v="see">Ver en la maqueta</button>';
+    m.style.display = "block";
+    var w = m.offsetWidth, h = m.offsetHeight;
+    m.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, x - w / 2)) + "px"; m.style.top = Math.max(6, Math.min(window.innerHeight - h - 6, y + 12)) + "px";
+  }
+  function forceClick(e) {
+    var b = e.target.closest("[data-fz]");
+    if (!b) { if (!e.target.closest("#fmenu,.el,.g,#vars tr[data-tag]")) $("#fmenu").style.display = "none"; return; }
+    var tg = b.dataset.fz, v = b.dataset.v; $("#fmenu").style.display = "none";
+    if (v === "see") { if (SCENE.focusTag(tg)) stopTour(); return; }
+    if (tg === "*") { FORCE = {}; note("Se quitaron todos los forzados", true); }
+    else if (v === "x") { delete FORCE[tg]; note("Forzado quitado: " + tg, true); }
+    else { FORCE[tg] = v === "1"; T[tg] = FORCE[tg]; note("Forzado " + tg + " = " + v, v === "1"); }
+    updForcePill(); refresh();
+  }
+  function updForcePill() { var n = Object.keys(FORCE).length, p = $("#forcePill"); p.style.display = n ? "" : "none"; p.textContent = "FORCE (" + n + ")"; }
 
   // ---------- niveles y caudalímetros ----------
   var GAUGES = function () {
@@ -622,10 +794,10 @@ var UI = (function () {
       var cz = ev.cause.length ? ev.cause.map(desc).join(" · ") : "cambio de condición";
       var coilTxt = ev.coil.length > 1 ? ev.coil[0] + " … " + ev.coil[ev.coil.length - 1] : ev.coil[0];
       log.unshift({ ev: ev, cz: cz, coilTxt: coilTxt }); if (log.length > 60) log.pop();
-      SCENE.highlight(ev.coil[0], ev.on);
       var short = ev.cause[0] ? ev.cause[0].tag : "";
-      SCENE.callout(ev.coil[0], (ev.on ? "▶ " : "■ ") + ev.coil[0] + (ev.on ? " ON" : " OFF") + (short ? "  ← " + short : ""), ev.on);
-      ev.cause.forEach(function (e) { if (SCENE.hasTag(e.tag)) SCENE.highlight(e.tag, true); });
+      if (state.follow) SCENE.highlight(ev.coil[0], ev.on);
+      if (state.follow) SCENE.callout(ev.coil[0], (ev.on ? "▶ " : "■ ") + ev.coil[0] + (ev.on ? " ON" : " OFF") + (short ? "  ← " + short : ""), ev.on);
+      if (state.follow) ev.cause.forEach(function (e) { if (SCENE.hasTag(e.tag)) SCENE.highlight(e.tag, true); });
       toast(ev, cz, coilTxt);
     });
     var physical = evs.filter(function (e) { return e.on && /^(BBA|XV|AGUA)/.test(e.coil[0]); });
@@ -665,11 +837,10 @@ var UI = (function () {
   // ---------- mantenimiento ----------
   function maintBoard(id) {
     var b = MAINT.boards.filter(function (x) { return x.id === id; })[0]; if (!b) return "";
-    var rows = MAINT.boardCommon.concat(MAINT.boardSpecific[id] || []);
-    return '<div class="mb" id="mb-' + id + '"><h4>' + esc(b.name) + '</h4><p class="muted">Contiene: ' + esc(b.contiene) + "</p><table><tr><th>Componente</th><th>Actividad</th><th>Frecuencia</th></tr>" +
-      rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + "</table></div>";
+    return '<div class="mb" id="mb-' + id + '"><h4>' + esc(b.name) + '</h4><p class="muted">Contiene: ' + esc(b.contiene) + "</p></div>";
   }
   function maintAcc(id) {
+    return "";
     var a = MAINT.accessories.filter(function (x) { return x.id === id; })[0]; if (!a) return "";
     return '<div class="mb" id="ma-' + id + '"><h4>' + esc(a.name) + '</h4><p class="muted">' + esc(a.tags) + "</p><table><tr><th>Actividad</th><th>Frecuencia</th></tr>" +
       a.items.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</table></div>";
@@ -707,13 +878,13 @@ var UI = (function () {
   }
 
   // ---------- controles ----------
-  var TABC = { ladder: "Ladder", levels: "Niveles", log: "Acciones", energy: "Energía", vars: "Variables", maint: "Mantenimiento" };
+  var TABC = { ladder: "Ladder", levels: "Niveles", log: "Acciones", energy: "Energía", vars: "Variables", maint: "Mantenimiento", faults: "Fallas forzadas", manual: "Modo manual", mando: "Circuito de mando" };
   function setTab(t) { state.tab = t; $("#phT").textContent = TABC[t] || t; document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("act", state.panel && b.dataset.t === t); }); document.querySelectorAll(".pane").forEach(function (p) { p.style.display = p.id === "p-" + t ? "" : "none"; }); refresh(); }
   function syncFbButtons() { document.querySelectorAll(".fbb").forEach(function (b) { b.classList.toggle("act", b.dataset.fb === state.fb); }); $("#rxsel").style.display = (state.fb === "FB3" || state.fb === "FB14") ? "" : "none"; document.querySelectorAll("#rxsel button").forEach(function (b) { b.classList.toggle("act", +b.dataset.rx === state.rx); }); }
   function refresh() {
     if (!state.panel) return;
     if (state.tab === "ladder") renderLadder(); else if (state.tab === "levels") $("#levels").innerHTML = renderGauges();
-    else if (state.tab === "vars") renderVars(); else if (state.tab === "log") renderLog(); else if (state.tab === "energy") renderEnergy();
+    else if (state.tab === "vars") renderVars(); else if (state.tab === "log") renderLog(); else if (state.tab === "energy") renderEnergy(); else if (state.tab === "faults") updFaults(); else if (state.tab === "manual") updManual(); else if (state.tab === "mando") updMando();
   }
   function station(s) {
     $("#capT").textContent = s.name; $("#capX").textContent = s.txt;
@@ -722,14 +893,17 @@ var UI = (function () {
   function stopTour() { state.tour = false; $("#bInicio").classList.remove("act"); }
   function running() { return T["POWER-ON"] || T["Power-Ecu"] || T["Power-R1"] || T["Power-AT"]; }
   var acc = 0;
+  var holdUI = false;
+  document.addEventListener("pointerdown", function (e) { if (e.target.tagName !== "CANVAS") holdUI = true; }, true);
+  document.addEventListener("pointerup", function () { setTimeout(function () { holdUI = false; }, 120); }, true);
   function tick(dt) {
     acc += dt;
     if (state.tour) { state.tourT += dt; if (state.tourT > 11) { state.tourT = 0; var nx = (SCENE_cur() + 1); if (nx >= SCENE.STATIONS.length) { stopTour(); } else SCENE.goStation(nx); } }
     detect();
-    if (acc > 0.2) {
+    if (acc > 0.2 && !holdUI) {
       acc = 0; refresh();
       $("#clock").textContent = "LOCAL.HOUR " + hhmm(); if (document.body.classList.contains("en")) syncBreakers();
-      var on = running(); var st = $("#status"); st.textContent = state.emerg ? "PARADA DE EMERGENCIA" : on ? "PLANTA EN MARCHA" : "PLANTA DETENIDA"; st.className = "pill " + (state.emerg ? "em" : on ? "run" : "stop");
+      var on = running(); var st = $("#status"); st.textContent = state.emerg ? "PARADA DE EMERGENCIA" : on ? "PLANTA EN MARCHA" : "PLANTA DETENIDA"; st.className = "pill " + (state.emerg ? "em" : on ? "run" : "stop"); updAlarmPill(); updFxCard();
     }
   }
   var cur = 0; function SCENE_cur() { return cur; }
@@ -748,6 +922,7 @@ var UI = (function () {
       var rb = e.target.closest("[data-rx]"); if (rb) { state.rx = +rb.dataset.rx; syncFbButtons(); refresh(); return; }
       var el = e.target.closest(".el, .g, #vars tr[data-tag]"); if (el && el.dataset.tag) {
         var tg = el.dataset.tag, v = T[tg];
+        if (typeof v === "boolean") { forceMenu(tg, e.clientX, e.clientY); return; }
         if (el.classList.contains("el")) note(tg + (ADDR[tg] ? " · " + ADDR[tg] : "") + " = " + (typeof v === "boolean" ? (v ? "1" : "0") : f1(v, 1)), !!v);
         if (SCENE.focusTag(tg)) { stopTour(); } return; }
       var br = e.target.closest("[data-br]"); if (br) { toggleBreaker(br.dataset.br); if (lastInfo) info(lastInfo); return; }
@@ -756,7 +931,7 @@ var UI = (function () {
     $("#bStart").onclick = function () {
       if (state.emerg) return; started = true;
       if (!T["Tension-OK"]) { note("Sin tensión: toca ⚡ Energizar planta (arriba) antes de dar START", false); energyCard(true); stopTour(); go(T["Q-TPBT"] ? 2 : 1); return; }
-      pulse(STARTS, 500); stopTour(); go(SCENE.STATIONS.findIndex(function (s) { return s.fb === "FB1"; }));
+      pulse(STARTS, 500);
     };
     $("#bEnergy").onclick = function () { energyCard(); };
     $("#swTP").onclick = function () { toggleBreaker("Q-TPBT"); };
@@ -780,9 +955,10 @@ var UI = (function () {
     $("#bFollow").onclick = function () { state.follow = !state.follow; this.classList.toggle("act", state.follow); };
     $("#hudT").onclick = function () { $("#hud").classList.toggle("min"); };
     $("#infoX").onclick = function () { $("#info").classList.remove("show"); };
-    renderMaint(); syncFbButtons(); syncBreakers(); setTab("ladder"); station(SCENE.STATIONS[0]);
+    syncFbButtons(); syncBreakers(); setTab("ladder"); station(SCENE.STATIONS[0]); initFx();
   }
   function toggleBreaker(tag) {
+    if ((tag === "Q-TPBT" && FX.ccFeeder) || (tag === "Q-General-TG" && FX.ccTG)) { note("No cierra: hay un cortocircuito sin despejar (ver ⚠ Fallas)", false); return; }
     started = true; T[tag] = !T[tag]; syncBreakers();
     var on = T[tag];
     var txt = tag === "Q-TPBT" ? (on ? "▶ TP-BT cerrado: el alimentador soterrado lleva energía al TG-PTAS" : "■ TP-BT abierto: sin energía hacia la planta")
@@ -817,7 +993,7 @@ var UI = (function () {
     var pct = Math.min(100, T["I-TG"] / 400 * 100);
     h += '<div class="bar"><div class="fill" style="width:' + pct + '%"></div><div class="mk' + (T["I-TG"] >= 340 ? " on" : "") + '" style="left:85%"><span>Ir 340 A</span></div></div></div>';
     h += '<div class="g"><div class="gh"><span>Secuencia de energización</span></div>' +
-      '<div class="gn on">● Red MT 23 kV → cut-out K 12 A → transformador 300 kVA 23/0,4 kV</div>' +
+      '<div class="gn on">● Red MT 23 kV → desconectador fusible K 12 A → transformador 300 kVA 23/0,4 kV</div>' +
       '<div class="gn' + (tp ? " on" : "") + '">' + (tp ? "● " : "○ ") + "TP-BT 4x400 A (Ir 340 A) cerrado → alimentador soterrado 150 m</div>" +
       '<div class="gn' + (tg && tp ? " on" : "") + '">' + (tg && tp ? "● " : "○ ") + "Automático general TG cerrado → equipo de medida registra</div>" +
       '<div class="gn' + (T["Tension-OK"] ? " on" : "") + '">' + (T["Tension-OK"] ? "● " : "○ ") + "Tension-OK = 1 → los T.D.F.yC pueden dar marcha (contacto en cada segmento de marcha)</div>" +
@@ -828,7 +1004,7 @@ var UI = (function () {
     h += "<table><tr><th>Salida TG</th><th>Protección</th><th>Estado</th></tr>" + feeds.map(function (f) {
       return "<tr><td>" + f[0] + "</td><td>" + f[1] + '</td><td class="' + (T["Tension-OK"] ? (T[f[2]] ? "v1" : "") : "v0") + '">' + (T["Tension-OK"] ? (T[f[2]] ? "energizado · en marcha" : "energizado") : "sin tensión") + "</td></tr>";
     }).join("") + "</table>";
-    $("#energy").innerHTML = h;
+    setH("#energy", h);
   }
   function togglePanel(v) {
     state.panel = v === undefined ? !state.panel : v; document.body.classList.toggle("open", state.panel);
@@ -836,6 +1012,274 @@ var UI = (function () {
     if (state.panel) refresh();
   }
   function tapScene() { if (state.panel) togglePanel(false); if (document.body.classList.contains("en")) energyCard(false); }
+  // ---------- fallas forzadas ----------
+  var FXLOG = [];
+  var FXTXT = {
+    term: ["Sobretemperatura del motor", "El relé térmico abre el contactor y avisa al PLC (RIC N°07 5.6.1.2). Rearme manual en el tablero después de enfriar y revisar la causa.", "Rearmar relé térmico"],
+    dif: ["Falla a tierra", "El diferencial de 30 mA del motor desconecta en milisegundos (RIC N°07 5.6.2.9 · RIC N°05 7.8.2). Medir aislación del motor y del cable antes de rearmar.", "Rearmar diferencial"],
+    cc: ["Cortocircuito en el motor", "Dispara el magnético del disyuntor curva C del motor. Solo cae ese circuito: las protecciones aguas arriba no actúan (selectividad).", "Rearmar disyuntor"]
+  };
+  var ASIM = { fase: "Falta de fase", secuencia: "Secuencia de fases invertida", asimetria: "Asimetría de tensiones" };
+  function fxNote(txt, tag) { note(txt, false); FXLOG.unshift(hhmm() + " · " + txt); if (FXLOG.length > 40) FXLOG.pop(); if (tag) { stopTour(); SCENE.focusTag(tag, [-6.5, 6.5, 7.5]); } }
+  function alarms() {
+    var L = [];
+    if (FX.mtFuse) L.push({ k: "mtFuse", t: "Fusible MT fundido (desconectador fusible)", d: "Se funde un fusible tipo K de 12 A: el transformador queda sin alimentación y toda la planta sin tensión; todos los pilotos de tablero pasan a verde. La reposición la coordina la distribuidora.", b: "Reponer fusible" });
+    if (FX.ccFeeder) L.push({ k: "ccFeeder", t: "Cortocircuito en el alimentador soterrado", d: "Dispara el TP-BT 4x400 A en la subestación: el TG y los 8 tableros quedan sin tensión. Ubicar y reparar la falla, medir aislación y volver a cerrar el TP-BT en ⚡ Energía.", b: "Despejar falla" });
+    if (FX.ccTG) L.push({ k: "ccTG", t: "Cortocircuito en barras del TG", d: "Abre el automático general 4x400 A (Ir 340 A): toda la planta queda sin tensión. Despejar la falla, rearmar y volver a cerrar el general en ⚡ Energía.", b: "Despejar falla" });
+    if (FX.cpu) L.push({ area: "peas", k: "cpu", t: "Falla del PLC · CPU S7-1200 en STOP", d: "Todas las salidas del PLC pasan a 0 y los motores en AUTO se detienen en estado seguro. La seguridad no depende del PLC: emergencia, térmicos, relés de asimetría y niveles bajos siguen cableados sobre cada contactor. Cada tablero se puede operar en MANUAL desde su botonera.", b: "Poner CPU en RUN" });
+    if (FX.red) L.push({ k: "red", t: "Falla en la red: falta de fase", d: "Los relés de asimetría de los 8 tableros abren el circuito de mando y detienen todos los motores (RIC N°07 5.6.2.8).", b: "Normalizar red" });
+    ETS.forEach(function (e) { if (FX.comm[e[0]]) L.push({ area: e[0] === "ALL" ? "peas" : AREAS.filter(function (x) { return x.et === e[0]; })[0].id, k: "comm|" + e[0], t: "Falla PROFINET · " + (e[0] === "ALL" ? "switch / cable de la CPU" : e[0] + " (" + e[1] + ")"), d: "El PLC sigue en RUN pero pierde la estación (OB86): sus salidas pasan al valor sustitutivo 0 y el área se detiene. Se puede operar en MANUAL local desde el tablero.", b: "Restablecer comunicación" }); });
+    AREAS.forEach(function (a) {
+      var f = af(a.id);
+      if (f.cc) L.push({ area: a.id, k: "acc|" + a.id, t: "Cortocircuito en el subalimentador · " + a.name, d: "Dispara la salida del TG hacia ese tablero: queda sin tensión, pero el resto de la planta sigue funcionando (selectividad).", b: "Rearmar salida del TG" });
+      if (f.f24) L.push({ area: a.id, k: "f24|" + a.id, t: "Falla de la fuente 24 VCC · " + a.name, d: "El tablero tiene tensión (piloto rojo), pero sin 24 VCC no hay circuito de mando: caen todos los contactores y válvulas, y la ET 200SP del área se apaga.", b: "Reponer fuente 24 VCC" });
+      if (f.asim) L.push({ area: a.id, k: "asim|" + a.id, t: f.asim + " · " + a.name, d: "El relé de asimetría RM22TA33 abre el circuito de mando: se detienen todos los motores del tablero (RIC N°07 5.6.2.8). Las válvulas siguen energizadas.", b: "Rearmar relé de asimetría" });
+      a.outs.forEach(function (o) {
+        var m = FX.m[o];
+        ["term", "dif", "cc"].forEach(function (k) {
+          var on = m && m[k]; if (k === "term" && THERM[o] && T[THERM[o]]) on = true;
+          if (on) { var bk = PARTNER[o] ? (motorFault(PARTNER[o]) ? " Sin respaldo: " + friendly(PARTNER[o]) + " también está en falla." : " Respaldo: " + friendly(PARTNER[o]) + " toma la carga en automático; el proceso sigue.") : " El resto de los equipos del área sigue funcionando.";
+            L.push({ k: "m|" + o + "|" + k, t: FXTXT[k][0] + " · " + friendly(o), d: FXTXT[k][1] + bk + " Tag: " + o, b: FXTXT[k][2], tag: o, area: a.id }); }
+        });
+      });
+    });
+    return L;
+  }
+  function rearm(k) {
+    var p = k.split("|");
+    if (p[0] === "cpu") { FX.cpu = false; note("CPU S7-1200 en RUN: el PLC retoma el mando de los tableros en AUTO", true); }
+    else if (p[0] === "mtFuse") { FX.mtFuse = false; note("Fusible MT repuesto: vuelve la tensión al transformador", true); }
+    else if (p[0] === "ccFeeder") { FX.ccFeeder = false; note("Falla del alimentador despejada: cierra el TP-BT en ⚡ Energía", true); }
+    else if (p[0] === "f24") { af(p[1]).f24 = false; note("Fuente 24 VCC repuesta · " + AREAMAP[p[1]].name, true); }
+    else if (p[0] === "ccTG") { FX.ccTG = false; note("Falla despejada en barras del TG: cierra el automático general en ⚡ Energía", true); }
+    else if (p[0] === "red") { FX.red = false; note("Red normalizada: los relés de asimetría se rearman. Da START o MARCHA de nuevo", true); }
+    else if (p[0] === "comm") { FX.comm[p[1]] = false; note("Comunicación PROFINET restablecida · " + (p[1] === "ALL" ? "todas las estaciones" : p[1]), true); }
+    else if (p[0] === "acc") { af(p[1]).cc = false; note("Salida del TG rearmada · " + AREAMAP[p[1]].name, true); }
+    else if (p[0] === "asim") { af(p[1]).asim = ""; note("Relé de asimetría rearmado · " + AREAMAP[p[1]].name, true); }
+    else if (p[0] === "m") { mf(p[1])[p[2]] = false; if (p[2] === "term" && THERM[p[1]]) T[THERM[p[1]]] = false; note(FXTXT[p[2]][2] + " · " + friendly(p[1]), true); }
+  }
+  var fxBuilt = false;
+  function buildFaults() {
+    var mo = AREAS.map(function (a) { return '<optgroup label="' + esc(a.name) + '">' + a.outs.filter(isMotor).map(function (o) { return '<option value="' + esc(o) + '">' + esc(friendly(o)) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+    var ar = AREAS.map(function (a) { return '<option value="' + a.id + '">' + esc(a.name) + "</option>"; }).join("");
+    var et = ETS.map(function (e) { return '<option value="' + e[0] + '">' + esc(e[0] === "ALL" ? e[1] : e[0] + " · " + e[1]) + "</option>"; }).join("");
+    $("#faults").innerHTML =
+      '<div class="warn">Fuerza una falla y observa cómo actúa la protección. La alarma aparece solo en el sector afectado y el resto de la planta sigue funcionando: si falla un equipo con respaldo, el otro parte en automático. Desde la alarma puedes pasar ese tablero a MANUAL o rearmar la protección.</div>' +
+      '<h3>Alarmas activas <span id="fxN"></span></h3><div id="fxAlarms"></div>' +
+      '<h3>Falla en un motor</h3><select id="fxMotor" class="fxs">' + mo + "</select>" +
+      '<div class="fxb"><button class="btn sm fxbtn" data-fxm="term">🌡 Sobretemperatura</button><button class="btn sm fxbtn" data-fxm="dif">⏚ Falla a tierra</button><button class="btn sm fxbtn" data-fxm="cc">⚡ Cortocircuito</button></div>' +
+      '<h3>Falla de línea en un tablero</h3><select id="fxArea" class="fxs">' + ar + "</select>" +
+      '<div class="fxb"><button class="btn sm fxbtn" data-fxa="fase">Falta de fase</button><button class="btn sm fxbtn" data-fxa="secuencia">Secuencia invertida</button><button class="btn sm fxbtn" data-fxa="asimetria">Asimetría de tensión</button><button class="btn sm fxbtn" data-fxa="cc">⚡ Cortocircuito en subalimentador</button><button class="btn sm fxbtn" data-fxa="f24">Falla fuente 24 VCC</button></div>' +
+      '<h3>Red eléctrica (transformador → TG)</h3><div class="fxb"><button class="btn sm fxbtn" data-fxr="mtFuse">Fusible MT fundido</button><button class="btn sm fxbtn" data-fxr="ccFeeder">⚡ Cortocircuito en el alimentador</button><button class="btn sm fxbtn" data-fxr="ccTG">⚡ Cortocircuito en barras del TG</button><button class="btn sm fxbtn" data-fxr="red">Falta de fase en la red</button></div>' +
+      '<h3>Red de comunicación PLC (PROFINET)</h3><select id="fxEt" class="fxs">' + et + '</select><div class="fxb"><button class="btn sm fxbtn" data-fxc="1">Cortar comunicación</button><button class="btn sm fxbtn" data-fxr="cpu">Falla del PLC (CPU en STOP)</button></div>' +
+      '<h3>Registro de fallas</h3><div id="fxLog" class="muted"></div>';
+    fxBuilt = true;
+  }
+  function updFaults() {
+    if (!fxBuilt) buildFaults();
+    var L = alarms();
+    $("#fxN").textContent = L.length ? "(" + L.length + ")" : "";
+    setH("#fxAlarms", L.length ? L.map(function (l) {
+      return '<div class="alm"><b>⚠ ' + esc(l.t) + "</b><div>" + esc(l.d) + '</div><button class="btn sm" data-rst="' + esc(l.k) + '">' + esc(l.b) + "</button>" + (l.area ? ' <button class="btn sm" data-goman="' + l.area + '">✋ Operar en manual</button>' : "") + (l.tag ? ' <button class="btn sm" data-see="' + esc(l.tag) + '">Ver en la maqueta</button>' : "") + "</div>";
+    }).join("") + '<button class="btn sm" data-rst="ALL">Rearmar todo</button>' : '<p class="muted">Sin alarmas. La planta opera normal.</p>');
+    setH("#fxLog", FXLOG.length ? FXLOG.map(esc).join("<br>") : "Aún no se han forzado fallas.");
+  }
+  // ---------- modo manual ----------
+  var manArea = "peas", manBuilt = "";
+  function buildManual() {
+    var a = AREAMAP[manArea], man = !!MAN.areas[a.id];
+    var h = '<div class="fbbar">' + AREAS.map(function (x) { return '<button class="fbb' + (x.id === manArea ? " act" : "") + '" data-marea="' + x.id + '">' + esc(x.name.replace("T.D.F.yC ", "")) + (MAN.areas[x.id] ? " ✋" : "") + "</button>"; }).join("") + "</div>";
+    h += '<div class="g"><div class="gh"><b>' + esc(a.name) + '</b><span class="muted">' + esc(a.et) + "</span></div>" +
+      '<div class="selx"><button class="' + (man ? "" : "act") + '" data-mode="auto">AUTO</button><button class="' + (man ? "act" : "") + '" data-mode="man">MANUAL</button></div>' +
+      '<p class="muted">' + (man ? "Selector en MANUAL: mandas cada equipo desde la botonera del tablero, sin el PLC. Siguen actuando las protecciones cableadas: térmico, diferencial, disyuntor, relé de asimetría, parada de emergencia y nivel bajo de las bombas."
+        : "Selector en AUTO: el PLC manda según el ladder. Pasa a MANUAL para operar cada equipo con los botones.") + "</p></div>";
+    h += a.outs.map(function (o) {
+      var mot = isMotor(o);
+      return '<div class="mrow" data-row="' + esc(o) + '"><span class="lamp"></span><div class="mn"><b>' + esc(friendly(o)) + '</b><small>' + esc(o) + '</small><small class="why"></small></div>' +
+        '<button class="btn sm start"' + (man ? "" : " disabled") + ' data-mcmd="' + esc(o) + '" data-v="1">' + (mot ? "Marcha" : "Abrir") + '</button><button class="btn sm stop"' + (man ? "" : " disabled") + ' data-mcmd="' + esc(o) + '" data-v="0">' + (mot ? "Parada" : "Cerrar") + "</button></div>";
+    }).join("");
+    $("#manual").innerHTML = h; manBuilt = manArea + (man ? "M" : "A");
+  }
+  function updManual() {
+    if (manBuilt !== manArea + (MAN.areas[manArea] ? "M" : "A")) buildManual();
+    document.querySelectorAll("#manual .mrow").forEach(function (r) {
+      var o = r.dataset.row, on = !!T[o], why = blockReason(o);
+      if (!why && commLost(AREAMAP[manArea]) && !MAN.areas[manArea]) why = "Sin comunicación con el PLC: pasa a MANUAL";
+      r.querySelector(".lamp").className = "lamp" + (on ? " on" : why ? " bad" : "");
+      r.querySelector(".why").textContent = why ? "Bloqueo: " + why : on ? (isMotor(o) ? "En marcha" : "Abierta") : (isMotor(o) ? "Detenido" : "Cerrada");
+    });
+  }
+  function fxClick(e) {
+    var b = e.target.closest("[data-fxm],[data-fxa],[data-fxr],[data-fxc],[data-rst],[data-see],[data-goman],[data-marea],[data-mode],[data-mcmd],[data-rearm1],[data-reman],[data-reauto],[data-fxclose]"); if (!b) return;
+    started = true;
+    if (b.dataset.fxm) {
+      var o = $("#fxMotor").value, k = b.dataset.fxm; mf(o)[k] = true; if (k === "term" && THERM[o]) T[THERM[o]] = true; fxNote(FXTXT[k][0] + ": " + friendly(o), o); showFxCard(o);
+      var pr = PARTNER[o];
+      if (pr) setTimeout(function () {
+        if (T[pr]) { SCENE.callout(pr, "▶ " + pr + " EN MARCHA · respaldo", true); SCENE.highlight(pr, true); note("Respaldo en marcha: " + friendly(pr) + " reemplaza a " + friendly(o), true); }
+        else if (motorFault(pr)) note("Sin respaldo: " + friendly(pr) + " también está en falla", false);
+      }, 1300);
+    }
+    else if (b.dataset.fxa) { var a = AREAMAP[$("#fxArea").value], k2 = b.dataset.fxa; if (k2 === "f24") { af(a.id).f24 = true; fxNote("Falla de la fuente 24 VCC: " + a.name, a.outs[0]); } else if (k2 === "cc") { af(a.id).cc = true; fxNote("Cortocircuito en el subalimentador: " + a.name, a.outs[0]); } else { af(a.id).asim = ASIM[k2]; fxNote(ASIM[k2] + ": relé de asimetría de " + a.name, a.outs.filter(isMotor)[0]); } }
+    else if (b.dataset.fxr === "cpu") { FX.cpu = true; fxNote("Falla del PLC: CPU S7-1200 en STOP, todas las salidas a 0", AREAS[0].outs[0]); }
+    else if (b.dataset.fxr === "mtFuse") { FX.mtFuse = true; fxNote("Fusible MT fundido: la planta queda sin tensión", "Q-TPBT"); }
+    else if (b.dataset.fxr === "ccFeeder") { FX.ccFeeder = true; T["Q-TPBT"] = false; syncBreakers(); fxNote("Cortocircuito en el alimentador: dispara el TP-BT", "Q-TPBT"); }
+    else if (b.dataset.fxr) { if (b.dataset.fxr === "red") { FX.red = true; fxNote("Falta de fase en la red: actúan todos los relés de asimetría", "Q-General-TG"); } else { FX.ccTG = true; T["Q-General-TG"] = false; syncBreakers(); fxNote("Cortocircuito en barras del TG: abre el automático general", "Q-General-TG"); } }
+    else if (b.dataset.fxc) { var et = $("#fxEt").value; FX.comm[et] = true; var ar = AREAS.filter(function (x) { return et === "ALL" || x.et === et; }); fxNote("Falla PROFINET " + (et === "ALL" ? "en el switch de la CPU" : "en " + et) + ": salidas del área a 0 (OB86)", ar[0].outs[0]); }
+    else if (b.dataset.rst) { if (b.dataset.rst === "ALL") alarms().forEach(function (l) { rearm(l.k); }); else rearm(b.dataset.rst); syncBreakers(); }
+    else if (b.dataset.see) { stopTour(); SCENE.focusTag(b.dataset.see, [-6.5, 6.5, 7.5]); if (isMotor(b.dataset.see)) showFxCard(b.dataset.see); }
+    else if (b.dataset.fxclose) { fxCard = null; updFxCard(); return; }
+    else if (b.dataset.rearm1) { rearmMotor(b.dataset.rearm1); note("Protección rearmada: " + friendly(b.dataset.rearm1) + ". Puedes reiniciarlo en manual o dejarlo en AUTO", true); }
+    else if (b.dataset.reman) {
+      var ro = b.dataset.reman, ra = areaOfTag(ro); rearmMotor(ro);
+      if (!MAN.areas[ra.id]) { ra.outs.forEach(function (x) { MAN.cmd[x] = !!T[x]; }); MAN.areas[ra.id] = true; }
+      var rw = blockReason(ro);
+      if (rw) note("No arranca " + friendly(ro) + ": " + rw, false);
+      else { MAN.cmd[ro] = true; note("Reinicio en manual: " + friendly(ro) + " en marcha desde la botonera de " + ra.name, true); SCENE.highlight(ro, true); SCENE.callout(ro, "▶ " + ro + " MARCHA MANUAL", true); }
+      manArea = ra.id; manBuilt = "";
+    }
+    else if (b.dataset.reauto) { MAN.areas[b.dataset.reauto] = false; note(AREAMAP[b.dataset.reauto].name + ": selector en AUTO (manda el PLC)", true); manBuilt = ""; }
+    else if (b.dataset.goman) { manArea = b.dataset.goman; var ga = AREAMAP[manArea]; if (!MAN.areas[ga.id]) { ga.outs.forEach(function (o) { MAN.cmd[o] = !!T[o]; }); MAN.areas[ga.id] = true; note(ga.name + ": selector en MANUAL para operar desde la botonera", true); } manBuilt = ""; setTab("manual"); return; }
+    else if (b.dataset.marea) { manArea = b.dataset.marea; buildManual(); }
+    else if (b.dataset.mode) {
+      var ma = AREAMAP[manArea], toMan = b.dataset.mode === "man";
+      if (toMan && !MAN.areas[ma.id]) ma.outs.forEach(function (o) { MAN.cmd[o] = !!T[o]; });   // paso sin salto: parte del estado actual
+      MAN.areas[ma.id] = toMan; note(ma.name + ": selector en " + (toMan ? "MANUAL (botonera local)" : "AUTO (manda el PLC)"), toMan); buildManual();
+    }
+    else if (b.dataset.mcmd) { var oo = b.dataset.mcmd, v = b.dataset.v === "1"; var why = v ? blockReason(oo) : ""; if (why) { note("No arranca " + friendly(oo) + ": " + why, false); return; } MAN.cmd[oo] = v; note(friendly(oo) + (v ? (isMotor(oo) ? ": MARCHA manual" : ": abierta en manual") : (isMotor(oo) ? ": PARADA manual" : ": cerrada en manual")), v); if (v) SCENE.highlight(oo, true); }
+    updFaults(); updManual(); updFxCard();
+  }
+  var _hc = {};
+  function setH(sel, h) { if (_hc[sel] === h) return; var el = $(sel); if (!el) return; el.innerHTML = h; _hc[sel] = h; }
+  var RIC = { term: "🌡", dif: "⏚", cc: "⚡" };
+  function updRbar() {
+    var L = alarms().filter(function (l) { return l.k !== "ALL"; });
+    var h = L.length ? '<div class="rbt">🔧 Rearme en tablero</div>' + L.map(function (l) {
+      var p = l.k.split("|"), ic = p[0] === "m" ? RIC[p[2]] : p[0] === "comm" ? "📡" : p[0] === "cpu" ? "🖥" : "⚡";
+      var who = p[0] === "m" ? friendly(p[1]) : (l.t.split(" · ")[1] || l.t);
+      return '<button class="rbb" data-rst="' + esc(l.k) + '"><i>' + ic + "</i><span><b>" + esc(l.b) + "</b><small>" + esc(who) + "</small></span></button>";
+    }).join("") : "";
+    setH("#rbar", h); $("#rbar").style.display = L.length ? "block" : "none";
+  }
+  function updAlarmPill() {
+    updRbar();
+    var n = alarms().length, p = $("#alarmPill"), nm = AREAS.filter(function (a) { return MAN.areas[a.id]; }).length;
+    p.style.display = n ? "" : "none"; p.textContent = "⚠ " + n + (n === 1 ? " ALARMA" : " ALARMAS");
+    var mp = $("#manPill"); mp.style.display = nm ? "" : "none"; mp.textContent = "✋ MANUAL · " + nm + (nm === 1 ? " tablero" : " tableros");
+  }
+  // ---------- tarjeta de alarma del motor: rearme y reinicio manual ----------
+  var fxCard = null, fxCardHtml = "";
+  function ftUI(o) { var f = FX.m[o] || {}; return f.cc ? "Cortocircuito · disyuntor disparado" : f.dif ? "Falla a tierra · diferencial 30 mA disparado" : (f.term || (THERM[o] && T[THERM[o]])) ? "Sobretemperatura · relé térmico disparado" : ""; }
+  function showFxCard(o) { fxCard = o; fxCardHtml = ""; updFxCard(); }
+  function updFxCard() {
+    var el = $("#fxcard"); document.body.classList.toggle("fxc", !!fxCard);
+    if (!fxCard) { el.style.display = "none"; return; }
+    var o = fxCard, a = areaOfTag(o), pr = PARTNER[o], ft = ftUI(o), man = !!MAN.areas[a.id], why = blockReason(o);
+    var h = (ft ? '<b class="ft">⚠ ' + esc(ft) + "</b>" : '<b class="ok">✔ Protección rearmada</b>') +
+      "<div><b>" + esc(friendly(o)) + "</b> (" + esc(o) + "): <b>" + (T[o] ? "EN MARCHA" : "DETENIDO") + "</b></div>" +
+      (pr ? "<div>Respaldo " + esc(friendly(pr)) + ": <b>" + (T[pr] ? "EN MARCHA" : "detenido") + "</b></div>" : "<div class=\"muted\">Sin equipo de respaldo: el resto del área sigue funcionando.</div>") +
+      '<div class="muted">' + esc(a.name) + " · selector en <b>" + (man ? "MANUAL" : "AUTO") + "</b>" + (why && !ft ? " · bloqueo: " + esc(why) : "") + "</div>" +
+      '<div class="fxb">' + (ft ? '<button class="btn sm" data-rearm1="' + esc(o) + '">Rearmar protección</button>' : "") +
+      '<button class="btn sm start" data-reman="' + esc(o) + '">✋ Reiniciar en manual</button>' + '<button class="btn sm" data-showmd="' + esc(o) + '">⎓ Ver circuito de mando</button>' +
+      (man && T[o] ? '<button class="btn sm stop" data-mcmd="' + esc(o) + '" data-v="0">Parar</button>' : "") +
+      (pr && man && T[pr] ? '<button class="btn sm stop" data-mcmd="' + esc(pr) + '" data-v="0">Parar respaldo</button>' : "") +
+      (man ? '<button class="btn sm" data-reauto="' + a.id + '">Volver a AUTO</button>' : "") +
+      '<button class="btn sm" data-fxclose="1">Cerrar</button></div>';
+    if (h !== fxCardHtml) { el.innerHTML = h; fxCardHtml = h; }
+    el.style.display = "block";
+  }
+  function rearmMotor(o) { var f = mf(o); f.term = f.dif = f.cc = false; if (THERM[o]) T[THERM[o]] = false; }
+  // ---------- circuito de mando en vivo ----------
+  var mdMotor = "BBA-REACTOR-AIR-01", mdBuilt = "";
+  function buildMando() {
+    var mo = AREAS.map(function (a) { return '<optgroup label="' + esc(a.name) + '">' + a.outs.filter(isMotor).map(function (o) { return '<option value="' + esc(o) + '"' + (o === mdMotor ? " selected" : "") + ">" + esc(friendly(o)) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+    $("#mando").innerHTML = '<div class="warn"><b>Lámina 34 · Pregunta 186:</b> la seguridad no depende del PLC. Usa la demostración guiada para ver qué pasa si falla el PLC o la red.</div>' +
+      '<div class="mdk"><button class="btn sm ini" data-md="demo">▶ Demostración: falla del PLC</button></div><div id="mdDemo">' + demoHtml + '</div>' +
+      '<select id="mdSel" class="fxs">' + mo + '</select><div id="mdsvg"></div>' +
+      '<div class="mdk"><button class="btn sm" data-md="em">Emergencia</button><button class="btn sm" data-md="term">Disparar térmico</button><button class="btn sm" data-md="asim">Falta de fase</button><button class="btn sm" data-md="cpu">CPU en STOP</button><button class="btn sm" data-md="plc">Falla red PROFINET</button><button class="btn sm" data-md="sel">Selector AUTO/MANUAL</button><button class="btn sm start" data-md="on">Marcha</button><button class="btn sm stop" data-md="off">Parada</button><button class="btn sm" data-md="rst">Rearmar todo</button></div>' +
+      '<p class="muted">La corriente de mando recorre la cadena de arriba hacia abajo. Las protecciones (verde = cerrado, rojo = abierto) están en serie con la bobina del contactor; el PLC maneja solo el contacto de la rama AUTO. Si cualquier eslabón se abre, la bobina se desenergiza aunque el PLC pida marcha.</p>';
+    $("#mdSel").onchange = function () { mdMotor = this.value; mdBuilt = ""; updMando(); };
+    mdBuilt = mdMotor;
+  }
+  function updMando() {
+    if (mdBuilt !== mdMotor) buildMando();
+    var o = mdMotor, a = areaOfTag(o), f = FX.m[o] || {}, man = !!MAN.areas[a.id], lsl = lslOf(o);
+    var energ = !!T["Tension-OK"] && !FX.mtFuse && !af(a.id).cc;
+    var C = [
+      ["Fusible de mando 1x10 A", energ && !af(a.id).f24, !energ ? "sin tensión en el tablero" : af(a.id).f24 ? "sin 24 VCC de mando" : "cerrado"],
+      ["Parada de emergencia (NC)", !a.em.some(function (t) { return T[t]; }), a.em.some(function (t) { return T[t]; }) ? "presionada" : "cerrado"],
+      ["Relé de asimetría RM22TA33 (NC)", !(FX.red || af(a.id).asim), FX.red ? "falta de fase en la red" : af(a.id).asim ? af(a.id).asim.toLowerCase() : "cerrado"],
+      ["Relé térmico (NC)", !(f.term || (THERM[o] && T[THERM[o]])), (f.term || (THERM[o] && T[THERM[o]])) ? "disparado" : "cerrado"]
+    ];
+    if (lsl) C.push(["Nivel bajo " + lsl + " (NC)", !T[lsl], T[lsl] ? "sin agua: abierto" : "cerrado"]);
+    var W = 360, y = 14, e = true, h = [], GN = "#16a34a", RD = "#dc2626", GR = "#94a3b8";
+    function wire(y1, y2, on, x) { h.push('<line x1="' + (x || 180) + '" y1="' + y1 + '" x2="' + (x || 180) + '" y2="' + y2 + '" stroke="' + (on ? "#f59e0b" : GR) + '" stroke-width="' + (on ? 4 : 2) + '"/>'); }
+    function boxx(x, yy, w, title, sub, ok, on) { h.push('<rect x="' + x + '" y="' + yy + '" width="' + w + '" height="40" rx="6" fill="' + (ok ? "#dcfce7" : "#fee2e2") + '" stroke="' + (ok ? GN : RD) + '" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (yy + 17) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">' + esc(title) + '</text><text x="' + (x + w / 2) + '" y="' + (yy + 32) + '" text-anchor="middle" font-size="11" fill="' + (ok ? "#166534" : "#991b1b") + '">' + esc(sub) + "</text>"); }
+    h.push('<text x="180" y="' + y + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c2f5c">L1 · 220 VCA de mando</text>'); y += 6;
+    C.forEach(function (c) { wire(y, y + 14, e); y += 14; boxx(40, y, 280, c[0], c[2], c[1]); e = e && c[1]; y += 40; });
+    wire(y, y + 16, e); y += 16;
+    h.push('<line x1="90" y1="' + y + '" x2="270" y2="' + y + '" stroke="' + (e ? "#f59e0b" : GR) + '" stroke-width="' + (e ? 4 : 2) + '"/>');
+    var mOn = e && man && !!MAN.cmd[o], aOn = e && !man && !!PLCOUT[o];
+    wire(y, y + 12, e, 90); wire(y, y + 12, e, 270); y += 12;
+    boxx(20, y, 140, "MANUAL · botonera", man ? (MAN.cmd[o] ? "marcha: cerrado" : "parada: abierto") : "selector en AUTO", man, mOn);
+    var lost = commLost(a);
+    boxx(200, y, 140, "AUTO · salida PLC", man ? "selector en MANUAL" : lost ? "sin PLC: salida 0" : PLCOUT[o] ? "PLC pide marcha" : "PLC: salida 0", !man && !lost, aOn);
+    y += 40; wire(y, y + 12, mOn, 90); wire(y, y + 12, aOn, 270); y += 12;
+    var km = !!T[o];
+    h.push('<line x1="90" y1="' + y + '" x2="270" y2="' + y + '" stroke="' + (km ? "#f59e0b" : GR) + '" stroke-width="' + (km ? 4 : 2) + '"/>'); wire(y, y + 14, km); y += 14;
+    h.push('<circle cx="180" cy="' + (y + 24) + '" r="24" fill="' + (km ? "#fde68a" : "#e2e8f0") + '" stroke="' + (km ? "#b45309" : GR) + '" stroke-width="3"/><text x="180" y="' + (y + 29) + '" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">KM</text>');
+    h.push('<text x="212" y="' + (y + 20) + '" font-size="12" font-weight="bold" fill="' + (km ? GN : RD) + '">' + (km ? "Bobina energizada" : "Bobina sin tensión") + '</text><text x="212" y="' + (y + 36) + '" font-size="11" font-weight="bold" fill="#334155">' + (km ? "Motor EN MARCHA" : "Motor DETENIDO") + "</text>");
+    y += 60;
+    var dis = !f.cc, dif = !f.dif;
+    h.push('<text x="180" y="' + (y + 6) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c2f5c">Circuito de fuerza (380 V)</text>'); y += 14;
+    [["Disyuntor curva C", dis ? "cerrado" : "disparado (cortocircuito)", dis], ["Diferencial 30 mA", dif ? "cerrado" : "disparado (falla a tierra)", dif], ["Contactor KM", km ? "cerrado" : "abierto", km]].forEach(function (p, i) { boxx(6 + i * 118, y, 112, p[0], p[1], p[2]); });
+    y += 48;
+    $("#mdsvg").innerHTML = '<svg viewBox="0 0 ' + W + " " + y + '" width="100%" style="display:block;background:#f8fafc;border:1px solid #d5deea;border-radius:8px">' + h.join("") + "</svg>";
+    var sb = document.querySelector('[data-md="sel"]'); if (sb) sb.textContent = "Selector: " + (man ? "MANUAL → pasar a AUTO" : "AUTO → pasar a MANUAL");
+  }
+  var demoStep = -1, demoHtml = "";
+  var DEMO = [
+    ["1 · Planta en AUTO", "El PLC manda la marcha por su salida (rama AUTO). Todas las protecciones están cerradas y la bobina KM energizada: el soplador está en marcha."],
+    ["2 · Falla el PLC (CPU en STOP)", "Las salidas del PLC pasan a 0: se abre solo el contacto de la rama AUTO. La bobina queda sin tensión y el motor se detiene en estado seguro. Las protecciones no cambiaron: están cableadas."],
+    ["3 · Selector a MANUAL", "El operador gira el selector del tablero. Ahora la corriente de mando entra por la botonera, sin pasar por el PLC."],
+    ["4 · Marcha en la botonera", "El soplador vuelve a funcionar aunque el PLC sigue en STOP. La corriente pasa por fusible, emergencia, relé de asimetría y térmico antes de llegar a la bobina."],
+    ["5 · Sobretemperatura en manual", "El relé térmico abre su contacto NC y la bobina cae: la protección actúa sin PLC y también en manual. Lo mismo hacen la emergencia, el relé de asimetría y el nivel bajo."],
+    ["6 · Normalización", "Se rearma el térmico, la CPU vuelve a RUN y el selector pasa a AUTO: el PLC retoma el mando. Conclusión: la seguridad no depende del PLC ni de la red."]
+  ];
+  function runDemo() {
+    var o = mdMotor = "BBA-REACTOR-AIR-01", a = areaOfTag(o); mdBuilt = ""; if (!state.panel) togglePanel(true); setTab("mando");
+    if (demoStep === 0) {
+      rearmMotor(o); FX.cpu = false; MAN.areas[a.id] = false; a.em.forEach(function (t) { T[t] = false; });
+      if (!T["Tension-OK"]) { setBreaker("Q-TPBT", true); setBreaker("Q-General-TG", true); }
+      T["LOCAL.HOUR"] = 8; if (T["Nivel-Reactor-1"] < 40) T["Nivel-Reactor-1"] = 40; pulse(STARTS, 500);
+    } else if (demoStep === 1) { FX.cpu = true; }
+    else if (demoStep === 2) { a.outs.forEach(function (x) { MAN.cmd[x] = false; }); MAN.areas[a.id] = true; }
+    else if (demoStep === 3) { MAN.cmd[o] = true; }
+    else if (demoStep === 4) { mf(o).term = true; if (THERM[o]) T[THERM[o]] = true; }
+    else if (demoStep === 5) { rearmMotor(o); FX.cpu = false; MAN.areas[a.id] = false; }
+    stopTour(); SCENE.focusTag(o, [-6.5, 6.5, 7.5]);
+    var d = DEMO[Math.min(demoStep, DEMO.length - 1)];
+    demoHtml = '<div class="alm" style="border-left-color:#0c2f5c;background:#eff6ff;border-color:#bfdbfe"><b style="color:#0c2f5c">' + esc(d[0]) + "</b><div>" + esc(d[1]) + "</div>" +
+        (demoStep < DEMO.length - 1 ? '<button class="btn sm start" data-md="next">Paso siguiente ▶</button>' : '<button class="btn sm" data-md="demo">Repetir demostración</button>') + "</div>";
+    var box = $("#mdDemo"); if (box) box.innerHTML = demoHtml;
+    note(d[0], demoStep !== 1 && demoStep !== 4);
+  }
+  function mdClick(k) {
+    var o = mdMotor, a = areaOfTag(o); started = true;
+    if (k === "em") { var pr = a.em.some(function (t) { return T[t]; }); a.em.forEach(function (t) { T[t] = !pr; }); note((pr ? "Emergencia rearmada · " : "Parada de emergencia presionada · ") + a.name, pr); }
+    else if (k === "term") { mf(o).term = true; if (THERM[o]) T[THERM[o]] = true; note("Térmico disparado: " + friendly(o), false); }
+    else if (k === "asim") { af(a.id).asim = "Falta de fase"; note("Relé de asimetría abierto · " + a.name, false); }
+    else if (k === "cpu") { FX.cpu = !FX.cpu; note(FX.cpu ? "Falla del PLC: CPU en STOP, todas las salidas a 0" : "CPU en RUN: el PLC retoma el mando", !FX.cpu); }
+    else if (k === "demo") { demoStep = 0; runDemo(); return; }
+    else if (k === "next") { demoStep++; runDemo(); return; }
+    else if (k === "plc") { FX.comm[a.et] = true; note("Comunicación cortada: " + a.et + " (salidas del PLC a 0)", false); }
+    else if (k === "sel") { var to = !MAN.areas[a.id]; if (to) a.outs.forEach(function (x) { MAN.cmd[x] = !!T[x]; }); MAN.areas[a.id] = to; manBuilt = ""; note(a.name + ": selector en " + (to ? "MANUAL" : "AUTO"), to); }
+    else if (k === "on") { if (!MAN.areas[a.id]) { note("Para dar marcha desde la botonera, pasa el selector a MANUAL", false); return; } MAN.cmd[o] = true; }
+    else if (k === "off") { MAN.cmd[o] = false; }
+    else if (k === "rst") { rearmMotor(o); af(a.id).asim = ""; FX.comm[a.et] = false; FX.cpu = false; a.em.forEach(function (t) { T[t] = false; }); note("Protecciones rearmadas · " + friendly(o), true); }
+    updMando();
+  }
+  function initFx() { document.body.addEventListener("click", fxClick); document.body.addEventListener("click", function (e) { var b = e.target.closest("[data-md]"); if (b) mdClick(b.dataset.md); var c = e.target.closest("[data-showmd]"); if (c) { mdMotor = c.dataset.showmd; mdBuilt = ""; if (!state.panel) togglePanel(true); setTab("mando"); } }); document.body.addEventListener("click", forceClick); $("#forcePill").onclick = function () { if (!state.panel) togglePanel(true); setTab("ladder"); }; $("#alarmPill").onclick = function () { if (!state.panel) togglePanel(true); setTab("faults"); }; $("#manPill").onclick = function () { if (!state.panel) togglePanel(true); setTab("manual"); }; }
   return { init: init, tick: tick, station: station, stopTour: stopTour, info: info, tapScene: tapScene, note: function (a, b) { note(a, b); } };
 })();
 SPEED = 2;
@@ -878,6 +1322,22 @@ var pickables = [], TAGOBJ = {};
 function reg(tag, obj) { if (!TAGOBJ[tag]) TAGOBJ[tag] = obj; }
 function pick(obj, info) { obj.traverse(function (o) { if (o.isMesh) { o.userData.info = info; pickables.push(o); } }); }
 
+// designaciones azules: solo se muestran en la zona seleccionada o al pinchar el equipo
+var BLUE = [], LBL = { all: false, c: null, r: 0, pin: [] }, _lp = null;
+function lblZone(c, r) { LBL.c = null; LBL.r = 0; LBL.pin = []; }
+function updBlue() {
+  if (!_lp) _lp = new THREE.Vector3();
+  for (var i = 0; i < BLUE.length; i++) {
+    var s = BLUE[i], v = LBL.all || LBL.pin.indexOf(s) >= 0;
+    if (!v && LBL.c) { s.getWorldPosition(_lp); v = _lp.distanceTo(LBL.c) < LBL.r; }
+    s.visible = v;
+  }
+}
+function lblPick(p) {
+  var best = null, bd = 3.2;
+  for (var i = 0; i < BLUE.length; i++) { BLUE[i].getWorldPosition(_lp || (_lp = new THREE.Vector3())); var dx = _lp.x - p.x, dz = _lp.z - p.z, d = Math.sqrt(dx * dx + dz * dz); if (d < bd) { bd = d; best = BLUE[i]; } }
+  if (!best) return; var k = LBL.pin.indexOf(best); if (k >= 0) LBL.pin.splice(k, 1); else LBL.pin.push(best);
+}
 function label(text, opt) {
   opt = opt || {};
   var c = document.createElement("canvas"), g = c.getContext("2d"), fs = 44;
@@ -891,6 +1351,7 @@ function label(text, opt) {
   var tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
   var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false }));
   var h = opt.h || 0.55; s.scale.set(h * w / 72, h, 1); s.userData.isLabel = true;
+  if (!opt.bg) { s.userData.blue = true; s.visible = false; BLUE.push(s); }
   return s;
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
@@ -953,7 +1414,7 @@ function updFlows(dt) {
 // burbujas de aireación
 var bubbles = [];
 function bubbleField(cx, cz, w, d, y0, yTop, cond, round) {
-  var n = 90, geo = new THREE.BufferGeometry(), arr = new Float32Array(n * 3), base = [];
+  var n = 150, geo = new THREE.BufferGeometry(), arr = new Float32Array(n * 3), base = [];
   for (var i = 0; i < n; i++) {
     var x, z;
     if (round) { var a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * round; x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; }
@@ -961,7 +1422,7 @@ function bubbleField(cx, cz, w, d, y0, yTop, cond, round) {
     base.push([x, z, Math.random()]);
   }
   geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
-  var pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.85 }));
+  var pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.24, transparent: true, opacity: 0.9 }));
   scene.add(pts); bubbles.push({ arr: arr, geo: geo, pts: pts, base: base, y0: y0, top: yTop, cond: cond, n: n });
 }
 function updBubbles(dt) {
@@ -975,6 +1436,29 @@ function updBubbles(dt) {
   });
 }
 
+// ---------- "en marcha": anillo giratorio, vibración, ventilador y aire ----------
+var RUNFX = [], RUNMAT = new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 }), PUFFMAT = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
+function runFx(g, tag, r, y, fan) {
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.045, 6, 36, Math.PI * 1.4), RUNMAT); ring.rotation.x = Math.PI / 2; ring.position.y = y; ring.visible = false; g.add(ring);
+  var o = { g: g, tag: tag, ring: ring, base: g.position.clone(), fan: null, puffs: [] };
+  if (fan) {
+    var f = new THREE.Group(); f.position.set(0.76, 0.8, 0); g.add(f);
+    for (var i = 0; i < 4; i++) { var bl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.46, 0.13), M(0xfacc15)); bl.rotation.x = i * Math.PI / 4; f.add(bl); }
+    o.fan = f;
+    for (var k = 0; k < 6; k++) { var pf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), PUFFMAT); pf.visible = false; g.add(pf); o.puffs.push({ m: pf, ph: k / 6 }); }
+  }
+  RUNFX.push(o); return o;
+}
+function updRunFx(dt) {
+  var t = performance.now();
+  RUNFX.forEach(function (o, i) {
+    var on = !!T[o.tag]; o.ring.visible = on;
+    if (on) { o.ring.rotation.z += dt * 7 * Math.min(SPEED, 2); o.g.position.set(o.base.x + Math.sin(t / 22 + i) * 0.012, o.base.y, o.base.z + Math.cos(t / 27 + i) * 0.01); }
+    else o.g.position.copy(o.base);
+    if (o.fan && on) o.fan.rotation.x += dt * 30;
+    o.puffs.forEach(function (p) { p.m.visible = on; if (!on) return; p.ph = (p.ph + dt * 0.9) % 1; p.m.position.set(0.45 + Math.sin(p.ph * 9) * 0.05, 1.55 + p.ph * 1.1, 0); p.m.scale.setScalar(0.6 + p.ph * 1.2); });
+  });
+}
 // ---------- equipos ----------
 var lamps = [], spinners = [], valves = [];
 function lamp(x, y, z, cond, parent, r) { var m = sph(r || 0.12, IDLE); add(m, x, y, z, parent); lamps.push({ m: m, cond: cond }); return m; }
@@ -984,7 +1468,7 @@ function subPump(x, y, z, tag, infoExtra) {
   add(cyl(0.26, 0.26, 0.75, M(0x1d4f91)), 0, 0.92, 0, g);         // motor
   add(cyl(0.12, 0.12, 0.12, DARK), 0, 1.36, 0, g);
   var imp = add(box(0.5, 0.04, 0.08, YEL), 0, 0.05, 0, g); spinners.push({ m: imp, cond: function () { return T[tag]; }, ax: "y" });
-  lamp(0, 1.48, 0, function () { return T[tag]; }, g, 0.1);
+  lamp(0, 1.48, 0, function () { return T[tag]; }, g, 0.1); runFx(g, tag, 0.5, 0.3, false);
   var lb = label(tag, { h: 0.42 }); add(lb, 0, 1.95, 0, g);
   pick(g, { kind: "bomba", tag: tag, termico: infoExtra }); reg(tag, g);
   return g;
@@ -996,7 +1480,7 @@ function blower(x, z, tag, rot, s, termico) {
   var hous = add(cyl(0.55, 0.55, 0.55, M(0x9aa5b1, { metalness: 0.4 })), 0.45, 0.8, 0, g); hous.rotation.z = Math.PI / 2;
   var cp = add(box(0.12, 0.42, 0.12, YEL), 0.05, 0.68, 0, g); spinners.push({ m: cp, cond: function () { return T[tag]; }, ax: "x" });
   add(cyl(0.16, 0.16, 0.5, STEEL), 0.45, 1.3, 0, g);
-  lamp(-0.85, 1.2, 0, function () { return T[tag]; }, g, 0.1);
+  lamp(-0.85, 1.2, 0, function () { return T[tag]; }, g, 0.1); runFx(g, tag, 0.85, 0.32, true);
   add(label(tag, { h: 0.42 / s }), 0, 1.9, 0, g);
   pick(g, { kind: "soplador", tag: tag, termico: termico }); reg(tag, g);
   return g;
@@ -1007,7 +1491,7 @@ function centrifugal(x, z, tag, termico) {
   var mot = add(cyl(0.3, 0.3, 0.9, M(0x2563a8)), 0.4, 0.55, 0, g); mot.rotation.z = Math.PI / 2;
   var vol = add(cyl(0.38, 0.38, 0.3, NAVY), -0.45, 0.55, 0, g); vol.rotation.z = Math.PI / 2;
   var cp = add(box(0.1, 0.34, 0.1, YEL), -0.15, 0.55, 0, g); spinners.push({ m: cp, cond: function () { return T[tag]; }, ax: "x" });
-  lamp(0.9, 0.95, 0, function () { return T[tag]; }, g, 0.09);
+  lamp(0.9, 0.95, 0, function () { return T[tag]; }, g, 0.09); runFx(g, tag, 0.7, 0.26, false);
   add(label(tag, { h: 0.4 }), 0, 1.5, 0, g);
   pick(g, { kind: "centrifuga", tag: tag, termico: termico }); reg(tag, g);
   return g;
@@ -1033,6 +1517,7 @@ function fmt(v, d) { return (typeof v === "number" ? v.toFixed(d === undefined ?
 
 // tablero (T.D.F.yC)
 var boards = [], screens = [];
+var PIL_R = M(0xef4444, { emissive: 0xdc2626, emissiveIntensity: 1.3 }), PIL_G = M(0x22c55e, { emissive: 0x16a34a, emissiveIntensity: 1.3 });
 var SCR_ON = M(0x0c2f5c, { emissive: 0x1d4f91, emissiveIntensity: 0.6 }), SCR_OFF = M(0x111418);
 function cabinet(x, z, name, board, powerTags, rot) {
   var g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot || 0; scene.add(g);
@@ -1042,8 +1527,10 @@ function cabinet(x, z, name, board, powerTags, rot) {
   add(box(0.05, 0.25, 0.05, DARK), -0.08, 1.2, 0.34, g); add(box(0.05, 0.25, 0.05, DARK), 0.08, 1.2, 0.34, g);
   var scr = add(box(0.5, 0.32, 0.02, M(0x0c2f5c, { emissive: 0x1d4f91, emissiveIntensity: 0.6 })), -0.48, 1.6, 0.33, g); screens.push(scr);
   var p = powerTags;
-  lamp(0.3, 1.75, 0.34, function () { return p.some(function (t) { return T[t]; }); }, g, 0.07);
-  var red = sph(0.07, OFF); add(red, 0.5, 1.75, 0.34, g); lamps.push({ m: red, cond: function () { return T["Tension-OK"] && !p.some(function (t) { return T[t]; }); }, offMat: IDLE });
+  // piloto de tensión del tablero: rojo = con energía · verde = sin energía
+  var pcond = function () { return boardEnergized(p); };
+  var pil = sph(0.12, PIL_G); add(pil, 0.4, 1.75, 0.36, g); lamps.push({ m: pil, cond: pcond, onMat: PIL_R, offMat: PIL_G });
+  add(cyl(0.05, 0.05, 0.25, DARK), 0.7, 2.37, 0, g); var bea = sph(0.16, PIL_G); add(bea, 0.7, 2.58, 0, g); lamps.push({ m: bea, cond: pcond, onMat: PIL_R, offMat: PIL_G });
   var em = add(cyl(0.09, 0.09, 0.06, M(0xdc2626)), 0.7, 1.75, 0.34, g); em.rotation.x = Math.PI / 2;
   add(box(0.3, 0.3, 0.02, YEL), 0.7, 1.75, 0.315, g);
   add(label(name, { h: 0.5 }), 0, 2.75, 0, g);
@@ -1329,15 +1816,14 @@ var SX = 72, SZ = -10;
   add(box(4.0, 0.14, 0.14, M(0x8a8f94, { metalness: 0.5 })), SX, 9.6, SZ + 0.15);
   [-1.8, 0, 1.8].forEach(function (dx) {
     add(cyl(0.07, 0.1, 0.35, M(0xdedede), 10), SX + dx, 10.95, SZ);                 // aislador
-    var co = add(cyl(0.06, 0.06, 0.7, M(0xc9c9c9), 8), SX + dx, 9.95, SZ + 0.15); co.rotation.z = 0.35;   // cut-out
-    add(cyl(0.07, 0.07, 0.5, M(0x6b6b6b), 8), SX + dx + 0.25, 9.3, SZ + 0.3);       // pararrayos
+    var co = add(cyl(0.06, 0.06, 0.7, M(0xc9c9c9), 8), SX + dx, 9.95, SZ + 0.15); co.rotation.z = 0.35;   // desconectador fusible
   });
   // plataforma y transformador
   add(box(3.6, 0.16, 0.16, M(0x707a83, { metalness: 0.5 })), SX, 5.1, SZ - 0.45); add(box(3.6, 0.16, 0.16, M(0x707a83, { metalness: 0.5 })), SX, 5.1, SZ + 0.45);
   var tr = add(box(1.3, 1.3, 0.95, M(0x9aa1a8, { metalness: 0.4, roughness: 0.5 })), SX, 5.85, SZ);
   for (var f = -0.5; f <= 0.5; f += 0.12) add(box(0.05, 1.0, 0.25, M(0x8d949b)), SX + f, 5.8, SZ + 0.6);
   [-0.4, 0, 0.4].forEach(function (dx) { add(cyl(0.05, 0.07, 0.35, M(0xe5e7eb)), SX + dx, 6.65, SZ); });
-  // bajadas MT de cut-out a bornes del transformador
+  // bajadas MT del desconectador fusible a bornes del transformador
   [-1.8, 0, 1.8].forEach(function (dx, i) { pipe([[SX + dx, 9.6, SZ + 0.15], [SX + [-0.4, 0, 0.4][i], 6.85, SZ]], 0.015, DARK); });
   add(label("S/E aérea 300 kVA 23/0,4 kV Dyn11", { h: 0.7 }), SX, 13.0, SZ);
   stationLabel("SUBESTACIÓN", SX, 14.5, SZ);
@@ -1421,7 +1907,7 @@ SUBS.forEach(function (s, i) {
   var pts = [[TGX - 0.4 + i * 0.12, y0], [TGX - 0.4 + i * 0.12, lane], [s.to[0], lane], [s.to[0], s.to[1]]];
   if (s.name === "PEAS") pts = [[TGX + 0.4, y0], [TGX + 0.4, 14.6], [s.to[0], 14.6], [s.to[0], s.to[1]]];
   if (s.name.indexOf("Reactor") === 0) pts = [[TGX - 0.4 + i * 0.12, y0], [TGX - 0.4 + i * 0.12, lane], [28.4 + i * 0.12, lane], [28.4 + i * 0.12, s.to[1]], [s.to[0], s.to[1]]];
-  buried(pts, function () { return T["Tension-OK"]; }, null, function () { return T[s.area] ? 1.3 : 0.45; });
+  buried(pts, function () { return false; }, null, null);   // subalimentadores: sin animación (el estado se ve en el piloto del tablero)
 });
 
 // ---------- CAMIONES ALJIBE: cargan en la cachimba, riegan el camino y vuelven ----------
@@ -1520,6 +2006,33 @@ function updEnergy(dt) {
   tgLever.position.y = T["Q-General-TG"] ? 1.2 : 1.0; tgLever.rotation.z = T["Q-General-TG"] ? 0 : 0.5;
 }
 
+// ===================== letreros de falla persistentes =====================
+var FMARK = {}, AREA_PTAG = { peas: "POWER-ON", ecu: "Power-Ecu", at: "Power-AT", r1: "Power-R1", r2: "Power-R2", r3: "Power-R3", r4: "Power-R4", r5: "Power-R5" };
+function faultText(o) { var f = FX.m[o] || {}; return f.cc ? "CORTOCIRCUITO" : f.dif ? "FALLA A TIERRA" : (f.term || (THERM[o] && T[THERM[o]])) ? "SOBRETEMPERATURA" : ""; }
+function areaFaultText(a) {
+  if (FX.mtFuse || FX.ccFeeder || FX.ccTG) return "";
+  var f = af(a.id);
+  if (f.cc) return "SIN ENERGÍA · CORTOCIRCUITO"; if (f.f24) return "SIN 24 VCC DE MANDO"; if (f.asim) return f.asim.toUpperCase();
+  if (FX.red) return "FALTA DE FASE EN LA RED"; if (FX.cpu) return "PLC EN STOP · OPERAR EN MANUAL"; if (commLost(a)) return "SIN COMUNICACIÓN CON EL PLC"; return "";
+}
+function updFaultMarks() {
+  var want = {};
+  AREAS.forEach(function (a) {
+    a.outs.filter(isMotor).forEach(function (o) { var t = faultText(o); if (t) want[o] = "⚠ " + t + " · " + o + " detenido"; });
+    var at = areaFaultText(a); if (at) want[AREA_PTAG[a.id]] = "⚠ " + at + " · " + a.name;
+  });
+  if (FX.ccTG) want["Q-General-TG"] = "⚠ CORTOCIRCUITO EN BARRAS DEL TG";
+  if (FX.ccFeeder || FX.mtFuse) want["Q-TPBT"] = FX.mtFuse ? "⚠ FUSIBLE MT FUNDIDO" : "⚠ CORTOCIRCUITO EN EL ALIMENTADOR";
+  Object.keys(FMARK).forEach(function (k) { if (FMARK[k].txt !== want[k]) { scene.remove(FMARK[k].s); FMARK[k].s.material.map.dispose(); delete FMARK[k]; } });
+  Object.keys(want).forEach(function (k) {
+    if (FMARK[k]) return; var o = TAGOBJ[k]; if (!o) return; var p = new V(); o.getWorldPosition(p);
+    var sp = label(want[k], { h: 0.55, bg: "rgba(220,38,38,0.96)" }); sp.material.depthTest = false; sp.renderOrder = 1001;
+    sp.position.set(p.x, p.y + (o.isMesh ? 1.3 : 3.1), p.z); scene.add(sp); FMARK[k] = { s: sp, txt: want[k] };
+  });
+  var b = 0.5 + 0.5 * Math.abs(Math.sin(performance.now() / 280));
+  Object.keys(FMARK).forEach(function (k) { FMARK[k].s.material.opacity = b; });
+}
+
 // ===================== animación de estados =====================
 function syncVisual(dt) {
   setTankLevel(peasTank, T["Nivel-PEAS"]);
@@ -1529,7 +2042,8 @@ function syncVisual(dt) {
   lamps.forEach(function (l) { var c = l.cond(); l.m.material = c ? (l.onMat || ON) : (l.offMat || (l.onMat ? IDLE : OFF)); });
   valves.forEach(function (v) { v.act.material = T[v.tag] ? ON : OFF; });
   spinners.forEach(function (s) { if (s.cond()) s.m.rotation[s.ax] += dt * 14 * Math.min(SPEED, 2); });
-  updFlows(dt); updBubbles(dt); updTrucks(dt); updEnergy(dt);
+  updFlows(dt); updBubbles(dt); updTrucks(dt); updEnergy(dt); updRunFx(dt); updFaultMarks();
+  acTanks.forEach(function (t, i) { t.top.rotation.x = Math.sin(performance.now() / 600 + i) * 0.02; t.top.rotation.z = Math.cos(performance.now() / 700 + i) * 0.015; });
   if (++frame % 6 === 0) liveLabels.forEach(drawLive);
 }
 var frame = 0;
@@ -1541,7 +2055,7 @@ var STATIONS = [
   { name: "Vista general de la planta", pos: [40, 36, 50], tgt: [6, 0, 0], fb: null,
     txt: "PTAS del campamento BLH Calama: PEAS enterrado, ecualizador, 5 reactores con cloración, 5 tanques acumuladores y cachimba. Control con PLC S7-1200 y 4 ET 200SP en PROFINET." },
   { name: "Subestación aérea 300 kVA y TP-BT", pos: [SX - 14, 9, SZ + 16], tgt: [SX - 1, 4.5, SZ], fb: null, energy: true,
-    txt: "Biposte de hormigón con transformador 300 kVA 23/0,4 kV Dyn11, cut-out de 12 A y pararrayos. Al pie, el TP-BT con interruptor 4x400 A (Ir 340 A). Al cerrarlo, la energía baja por el alimentador soterrado de 150 m (2 ductos PVC Ø110, 3 cámaras)." },
+    txt: "Biposte de hormigón con transformador 300 kVA 23/0,4 kV Dyn11, desconectador fusible con fusible K 12 A. Al pie, el TP-BT con interruptor 4x400 A (Ir 340 A). Al cerrarlo, la energía baja por el alimentador soterrado de 150 m (2 ductos PVC Ø110, 3 cámaras)." },
   { name: "TG-PTAS y equipo de medida", pos: [TGX - 4, 5, TGZ - 9], tgt: [TGX, 1.5, TGZ], fb: null, energy: true,
     txt: "El equipo de medida está aguas abajo del automático general 4x400 A: si el general no está cerrado, el medidor no registra y ningún tablero tiene tensión. Con el general cerrado, la energía sale por los subalimentadores soterrados a cada T.D.F.yC." },
   { name: "PEAS enterrado – TK-PEAS [FB1]", pos: PITCAM, tgt: [PX - 0.2, PY - 0.6, PZ + 0.8], fb: "FB1", well: true,
@@ -1559,8 +2073,9 @@ var STATIONS = [
   { name: "Camiones aljibe regando el camino", pos: [20, 16, 44], tgt: [10, 0, 22], fb: "FB13", follow: true,
     txt: "Cada camión entra a la cachimba (Camion-Presente = 1) y las centrífugas lo llenan. Al llenarse (Camion-Lleno = 1) se corta el agua, el camión sale a regar el camino perimetral y, cuando se le acaba el agua, vuelve a cargar." },
   { name: "Tableros y red PROFINET", pos: [26, 5, 20], tgt: [RX1 + 6.4, 1.3, 11], fb: null,
-    txt: "Tablero de control con PLC-1 y T.D.G. con HMI TP1200. Toca cualquier tablero para ver su plan de mantenimiento." },
+    txt: "Tablero de control con PLC-1 y T.D.G. con HMI TP1200. Toca cualquier tablero para ver qué contiene." },
 ];
+[0, 9, 8, 7, 8, 14, 7, 12, 10, 0, 11].forEach(function (r, i) { if (STATIONS[i]) STATIONS[i].lr = r; });
 var curSt = 0;
 function goStation(i) {
   curSt = (i + STATIONS.length) % STATIONS.length; var s = STATIONS[curSt];
@@ -1570,6 +2085,7 @@ function goStation(i) {
   if (s.well && !inWell(cam.pos)) { P.push(new V().fromArray(PITHIGH)); Tg.push(new V(PX, -2, PZ)); P.push(new V().fromArray(PITTOP)); Tg.push(new V(PX, PY, PZ)); }
   P.push(to); Tg.push(tt);
   cam.path = { P: P, Tg: Tg }; cam.t = 0; cam.dur = 1.6 + (P.length - 2) * 1.3;
+  if (s.lr === 0 || curSt === 0) lblZone(null, 0); else lblZone(new V().fromArray(s.lc || s.tgt), s.lr || 9);
   UI.station(s);
 }
 
@@ -1613,7 +2129,7 @@ var ray = new THREE.Raycaster(), mv = new THREE.Vector2();
 function doPick(e) {
   var r = cvs.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mv, camera); var hit = ray.intersectObjects(pickables, false)[0];
-  if (hit) UI.info(hit.object.userData.info);
+  if (hit) { lblPick(hit.point); UI.info(hit.object.userData.info); }
 }
 
 // ===================== resaltar equipos accionados por el ladder =====================
@@ -1650,17 +2166,17 @@ function updRings(dt) {
     if (k >= 1) { scene.remove(r.m); r.m.geometry.dispose(); rings.splice(i, 1); }
   }
 }
-function focusTag(tag) {
+function focusTag(tag, off) {
   var o = TAGOBJ[tag]; if (!o) return false; var p = new V(); o.getWorldPosition(p);
   var to, tt = p.clone().add(new V(0, 0.6, 0));
   if (p.y < -0.5 && inPitXZ(p)) { to = new V().fromArray(PITCAM); }
-  else to = p.clone().add(new V(3.5, 3.2, 6));
+  else to = p.clone().add(off ? new V(off[0], off[1], off[2]) : new V(3.5, 3.2, 6));
   var P = [cam.pos.clone()], Tg = [cam.tgt.clone()];
   var inside = to.y < 0;
   if (inWell(cam.pos) && !inside) { P.push(new V().fromArray(PITTOP)); Tg.push(new V(PX, 3, PZ - 3)); }
   if (inside && !inWell(cam.pos)) { P.push(new V().fromArray(PITHIGH)); Tg.push(new V(PX, -2, PZ)); P.push(new V().fromArray(PITTOP)); Tg.push(new V(PX, PY, PZ)); }
   P.push(to); Tg.push(tt); cam.path = { P: P, Tg: Tg }; cam.t = 0; cam.dur = 1.2 + (P.length - 2) * 1.2;
-  highlight(tag, true); return true;
+  lblZone(p.clone(), 4.5); highlight(tag, true); return true;
 }
 
 // ===================== bucle =====================
@@ -1669,13 +2185,14 @@ window.addEventListener("resize", resize); resize();
 var last = performance.now();
 function loop(now) {
   var dt = Math.min(0.1, (now - last) / 1000); last = now;
-  step(dt); syncVisual(dt); updRings(dt); updCam(dt); UI.tick(dt);
+  step(dt); syncVisual(dt); updBlue(); updRings(dt); updCam(dt); UI.tick(dt);
   renderer.render(scene, camera); requestAnimationFrame(loop);
 }
 setCam();
-window.SCENE = { goStation: goStation, highlight: highlight, callout: callout, focusTag: focusTag, hasTag: function (t) { return !!TAGOBJ[t]; }, STATIONS: STATIONS, labels: function (v) { scene.traverse(function (o) { if (o.userData.isLabel) o.visible = v; }); } };
+window.SCENE = { goStation: goStation, highlight: highlight, callout: callout, focusTag: focusTag, hasTag: function (t) { return !!TAGOBJ[t]; }, STATIONS: STATIONS, labels: function (v) { LBL.all = v; } };
 requestAnimationFrame(loop);
 })();
 document.getElementById("loading").remove(); UI.init(); }
 </script>
+<div id="fmenu"></div><div id="rbar"></div>
 </body></html>
